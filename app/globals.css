@@ -1864,13 +1864,9 @@ main.contact-page :is(h1,h2) {
   margin-top: 24px;
 }
 .contact-hero-photo {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 24px 24px 24px 6px;
-  overflow: hidden;
-  background: #d6e4ee;
-}
-.contact-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   object-fit: contain;
 }
 .contact-page-channels,

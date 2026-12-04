@@ -80,10 +80,15 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
               <a href="tel:+51914046710" className="button button-outline">{t.call}</a>
             </div>
           </div>
-          <div className="contact-hero-photo">
-            <Image src="/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg" alt={t.photoAlt}
-              fill sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
-          </div>
+          <Image
+            className="contact-hero-photo block h-auto w-full"
+            src="/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg"
+            alt={t.photoAlt}
+            width={1200}
+            height={800}
+            sizes="(max-width: 760px) 100vw, 50vw"
+            loading="eager"
+          />
         </section>
       </div>
       <section className="section-wrap contact-page-channels" aria-labelledby="contact-channels">

@@ -36,11 +36,6 @@ const photos = [
     title: "Jacuzzi y balcón con vista al jardín",
   },
   {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Hotel BlueThree y atractivos de Chancay",
-    title: "Descubre Chancay",
-  },
-  {
     src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/af4713ea.jpg?h=800&impolicy=fcrop&p=1&q=medium&w=1200",
     alt: "Habitación con cama y detalles azules",
     title: "Habitaciones",
