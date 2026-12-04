@@ -5,8 +5,8 @@ import { siteRoutes } from "../data/site-routes";
 export const metadata = {
   ...siteMetadata,
   ...pageMetadata(siteRoutes.home, "en", {
-    title: "Hotel BlueThree Chancay | Official Website",
-    description: "Discover Hotel BlueThree Chancay, Peru. Explore rooms, suites, jacuzzis, café and events, and inquire directly about availability.",
+    title: "Hotel BlueThree Chancay - Jacuzzi, Decorated Rooms, Private Transportation, and Breakfast",
+    description: "Enjoy a stay at Hotel BlueThree Chancay with jacuzzi rooms and suites, room decorations for special occasions, private transportation, and breakfast included. Check availability and book directly.",
   }),
 };
 
