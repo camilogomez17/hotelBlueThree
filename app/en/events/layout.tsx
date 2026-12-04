@@ -4,7 +4,7 @@ import { siteRoutes } from "@/app/data/site-routes";
 
 const route = siteRoutes.events;
 
-export const metadata = pageMetadata(route, "en", {title:"Meetings and events | Hotel BlueThree Chancay",description:"Explore corporate event and special celebration options at Hotel BlueThree Chancay."});
+export const metadata = pageMetadata(route, "en", {title: "Events, Meetings and Celebrations | Hotel BlueThree Chancay",description: "Plan corporate meetings and special celebrations at Hotel BlueThree Chancay. Explore event spaces and decoration options."});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <><BreadcrumbStructuredData route={route} language="en" />{children}</>;

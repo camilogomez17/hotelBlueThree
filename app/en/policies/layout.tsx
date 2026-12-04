@@ -5,8 +5,8 @@ import { siteRoutes } from "@/app/data/site-routes";
 const route = siteRoutes.policies;
 
 export const metadata = pageMetadata(route, "en", {
-  title: "Hotel policies | Hotel BlueThree Chancay",
-  description: "Review hotel policies for fees, children, parking, pets, smoking and Wi-Fi.",
+  title: "Reservation and Stay Policies | Hotel BlueThree Chancay",
+  description: "Review Hotel BlueThree Chancay policies on fees, children, pets, parking, Wi-Fi and guidelines for your stay.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

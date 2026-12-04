@@ -5,8 +5,8 @@ import { siteRoutes } from "@/app/data/site-routes";
 const route = siteRoutes.dining;
 
 export const metadata = pageMetadata(route, "en", {
-  title: "Café | Hotel BlueThree Chancay",
-  description: "Explore the BlueThree Café menu: breakfasts, natural juices, drinks and more.",
+  title: "Café, Breakfast and Drinks | Hotel BlueThree Chancay",
+  description: "Explore the café menu at Hotel BlueThree Chancay, featuring breakfast, natural juices and drinks.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
