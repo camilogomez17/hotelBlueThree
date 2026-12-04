@@ -56,16 +56,17 @@ export function GalleryViewer({
 }) {
   const [category, setCategory] = useState<GalleryCategory | "all">("all");
   const [selected, setSelected] = useState<number | null>(null);
+  const hasDecoratedPhotos = allPhotos.some((photo) => photo.decorated);
   useEffect(() => {
-    const sync = () => { if (window.location.hash === "#decorated") { setCategory("decorated"); setSelected(null); } };
+    const sync = () => { if (hasDecoratedPhotos && window.location.hash === "#decorated") { setCategory("decorated"); setSelected(null); } };
     const frame = requestAnimationFrame(sync);
     window.addEventListener("hashchange", sync);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync); };
-  }, []);
+  }, [hasDecoratedPhotos]);
   const copy = labels[locale];
   const photos = category === "all"
     ? allPhotos
-    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category);
+    : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category || photo.additionalCategory === category);
   const selectedPhoto = selected === null ? undefined : photos[selected];
 
   useEffect(() => {
@@ -88,7 +89,7 @@ export function GalleryViewer({
   return (
     <>
       <div id="decorated" className="content-gallery-filters" role="group" aria-label={copy.filters}>
-        {categories.map((id) => (
+        {categories.filter((id) => id !== "decorated" || hasDecoratedPhotos).map((id) => (
           <button
             key={id}
             type="button"

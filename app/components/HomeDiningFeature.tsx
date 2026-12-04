@@ -8,10 +8,10 @@ export default function HomeDiningFeature({ language }: { language: "es" | "en" 
     <section className="section-wrap home-dining-feature" aria-labelledby="home-dining-heading">
       <Image
         className="home-dining-feature-photo"
-        src="/organized_photos/dining/eggs-toast-and-orange-juice-booking-775110956.jpg"
-        alt={es ? "Desayuno con huevos, tostadas y jugo de naranja" : "Breakfast with eggs, toast, and orange juice"}
-        width={577}
-        height={430}
+        src="/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg"
+        alt={es ? "Bandeja de celebración con un globo sobre la cama" : "Celebration tray with a balloon on the bed"}
+        width={900}
+        height={900}
         sizes="(max-width: 720px) 100vw, (max-width: 1200px) 50vw, 570px"
       />
       <div className="home-dining-feature-copy">

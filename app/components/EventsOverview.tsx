@@ -59,7 +59,28 @@ export default function EventsOverview({ language }: { language: keyof typeof co
   const es = language === "es";
   const gallery = getGallery(language, []);
   const photos = gallery.filter(photo => photo.category === "events" && !photo.decorated);
-  const celebrationPhotos = gallery.filter(photo => photo.decorated).reverse();
+  const celebrationPhotos = [
+    {
+      src: "/organized_photos/promotional/hotel_decorations.jpg",
+      name: es ? "Habitación con globos rojos y pétalos en el piso" : "Room with red balloons and petals on the floor",
+    },
+    {
+      src: "/organized_photos/promotional/hotel_decorations1.jpg",
+      name: es ? "Decoración de cumpleaños con globos morados y dorados" : "Birthday decorations with purple and gold balloons",
+    },
+    {
+      src: "/organized_photos/promotional/hotel_decorations2.jpg",
+      name: es ? "Habitación con globos rojos y un corazón de pétalos" : "Room with red balloons and a heart made of petals",
+    },
+    {
+      src: "/organized_photos/promotional/hotel_decorations3.jpg",
+      name: es ? "Globos rojos y pétalos junto a los ventanales" : "Red balloons and petals beside the windows",
+    },
+    {
+      src: "/organized_photos/promotional/hotel_decorations4.jpg",
+      name: es ? "Decoración romántica con globos y un letrero de Te quiero" : "Romantic decorations with balloons and a Te quiero sign",
+    },
+  ];
   const [activeCelebration, setActiveCelebration] = useState(0);
   const celebrationPhoto = celebrationPhotos[activeCelebration];
   const moveCelebration = (offset: number) => setActiveCelebration(current =>
