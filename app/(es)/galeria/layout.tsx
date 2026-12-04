@@ -4,7 +4,7 @@ import { siteRoutes } from "@/app/data/site-routes";
 
 const route = siteRoutes.gallery;
 
-export const metadata = pageMetadata(route, "es", {title:"Galería | Hotel BlueThree Chancay",description:"Fotografías de las habitaciones, instalaciones, gastronomía y eventos de Hotel BlueThree Chancay."});
+export const metadata = pageMetadata(route, "es", {title: "Galería de Habitaciones e Instalaciones | Hotel BlueThree Chancay",description: "Conoce Hotel BlueThree Chancay a través de fotografías de habitaciones, suites con jacuzzi, instalaciones, cafetería y eventos."});
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <><BreadcrumbStructuredData route={route} language="es" />{children}</>;

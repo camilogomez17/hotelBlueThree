@@ -5,8 +5,8 @@ import { siteRoutes } from "@/app/data/site-routes";
 const route = siteRoutes.policies;
 
 export const metadata = pageMetadata(route, "es", {
-  title: "Políticas del hotel | Hotel BlueThree Chancay",
-  description: "Consulta las políticas de tarifas, niños, estacionamiento, mascotas, fumar y Wi-Fi.",
+  title: "Políticas de Reservas y Estadía | Hotel BlueThree Chancay",
+  description: "Consulta las políticas de Hotel BlueThree Chancay sobre tarifas, niños, mascotas, estacionamiento, Wi-Fi y normas durante tu estadía.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

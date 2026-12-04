@@ -5,8 +5,8 @@ import { siteRoutes } from "@/app/data/site-routes";
 const route = siteRoutes.information;
 
 export const metadata = pageMetadata(route, "es", {
-  title: "Información de Hotel | Hotel BlueThree Chancay",
-  description: "Conoce los servicios de Hotel BlueThree Chancay: Wi-Fi, habitaciones con jacuzzi, cafetería, estacionamiento y más.",
+  title: "Servicios y Comodidades | Hotel BlueThree Chancay",
+  description: "Conoce los servicios de Hotel BlueThree Chancay: jacuzzi, cafetería, Wi-Fi, estacionamiento y comodidades para tu estadía.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

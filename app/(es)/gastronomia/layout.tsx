@@ -5,8 +5,8 @@ import { siteRoutes } from "@/app/data/site-routes";
 const route = siteRoutes.dining;
 
 export const metadata = pageMetadata(route, "es", {
-  title: "Cafetería | Hotel BlueThree Chancay",
-  description: "Consulta el menú de Cafetería BlueThree: desayunos, jugos naturales, bebidas y más.",
+  title: "Cafetería, Desayunos y Bebidas | Hotel BlueThree Chancay",
+  description: "Descubre el menú de la cafetería de Hotel BlueThree Chancay, con desayunos, jugos naturales y bebidas.",
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
