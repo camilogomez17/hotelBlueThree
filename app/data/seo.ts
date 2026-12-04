@@ -3,12 +3,12 @@ import { hotelName, languageAlternates, siteUrl, type Language, type SiteRoute }
 
 const socialImage = "/organized_photos/brand/logo2.jpeg";
 
-const tabIcon = "/favicon.svg?v=3";
+const tabIcon = "/organized_photos/brand/logo2.jpeg?v=4";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: {
-    icon: { url: tabIcon, type: "image/svg+xml", sizes: "any" },
+    icon: { url: tabIcon, type: "image/jpeg" },
     shortcut: tabIcon,
   },
 };
