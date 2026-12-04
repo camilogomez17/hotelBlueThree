@@ -4,6 +4,7 @@ import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
 const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
 const bookingUrl = "https://www.booking.com/hotel/pe/tres-arboles-azules.html";
+const phone = "+51 914 046 710";
 const email = "bluethreechancay@gmail.com";
 
 const copy = {
@@ -13,13 +14,14 @@ const copy = {
     message: "Escríbenos por WhatsApp",
     call: "Llámanos",
     channels: "Habla con el hotel",
+    whatsapp: "Reservas y consultas",
     phone: "Teléfono",
     email: "Correo electrónico",
     arrival: "Cómo llegar",
     address: "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú.",
     directions: "Cómo llegar en Google Maps",
     mapTitle: "Mapa de Hotel BlueThree Chancay",
-    photoAlt: "Collage del hotel y Chancay",
+    photoAlt: "Fachada de Hotel BlueThree Chancay vista desde el parque",
     booking: "Consulta tarifas y disponibilidad",
     bookingInfo: "Elige tus fechas en el sitio de reservas.",
     reviews: "Opiniones de huéspedes",
@@ -33,13 +35,14 @@ const copy = {
     message: "Message us on WhatsApp",
     call: "Call the hotel",
     channels: "Talk to the hotel",
+    whatsapp: "Reservations and inquiries",
     phone: "Phone",
     email: "Email",
     arrival: "Getting here",
     address: "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Peru.",
     directions: "Get directions in Google Maps",
     mapTitle: "Map of Hotel BlueThree Chancay",
-    photoAlt: "Hotel and Chancay promo collage",
+    photoAlt: "Hotel BlueThree Chancay exterior seen from the park",
     booking: "Check rates and availability",
     bookingInfo: "Choose your dates on the booking site.",
     reviews: "Guest reviews",
@@ -81,17 +84,17 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
             </div>
           </div>
           <div className="contact-hero-photo">
-            <Image src="/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg" alt={t.photoAlt}
+            <Image src="/organized_photos/exterior/hotel-facade-across-park-tripadvisor-23-4e-ab-b1.jpg" alt={t.photoAlt}
               fill sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
           </div>
         </section>
       </div>
       <section className="section-wrap contact-page-channels" aria-labelledby="contact-channels">
         <h2 id="contact-channels">{t.channels}</h2>
-        <div className="contact-channel-grid contact-provider-links">
-          <ExternalLink href={whatsapp}>WhatsApp</ExternalLink>
-          <a href="tel:+51914046710">{t.phone} <span aria-hidden="true">↗</span></a>
-          <a href={`mailto:${email}`}>{t.email} <span aria-hidden="true">↗</span></a>
+        <div className="contact-channel-grid">
+          <ExternalLink href={whatsapp} className="contact-channel"><strong>WhatsApp</strong><small>{t.whatsapp}</small></ExternalLink>
+          <a className="contact-channel" href="tel:+51914046710"><strong>{t.phone}</strong><small>{phone}</small><span aria-hidden="true">↗</span></a>
+          <a className="contact-channel" href={`mailto:${email}`}><strong>{t.email}</strong><small>{email}</small><span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div className="contact-map-band">

@@ -3,14 +3,9 @@ import { hotelName, languageAlternates, siteUrl, type Language, type SiteRoute }
 
 const socialImage = "/organized_photos/brand/logo2.jpeg";
 
-const tabIcon = "/favicon.svg?v=3";
-
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: {
-    icon: { url: tabIcon, type: "image/svg+xml", sizes: "any" },
-    shortcut: tabIcon,
-  },
+  icons: { icon: [{ url: "/favicon.svg?v=2", type: "image/svg+xml" }], shortcut: "/favicon.svg?v=2" },
 };
 
 export function pageMetadata(route: SiteRoute, language: Language, copy: { title: string; description: string }): Metadata {

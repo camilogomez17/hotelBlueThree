@@ -1,7 +1,5 @@
 "use client";
 
-import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
-
 import BlueThreeBenefits from "@/app/components/BlueThreeBenefits";
 import HomeDiningFeature from "@/app/components/HomeDiningFeature";
 import HomeFaq from "@/app/components/HomeFaq";
@@ -15,26 +13,6 @@ import HomeRoomCards from "@/app/components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
-  {
-    src: "/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg",
-    alt: "Collage del hotel y Chancay",
-    title: "Hotel BlueThree y Chancay",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
-    alt: "Dormitorio con cama azul y ventanales panorámicos",
-    title: "Habitación con vista panorámica",
-  },
-  {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Habitación con vista al atardecer",
-    title: "Vistas",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg",
-    alt: "Dormitorio con cama azul y ventanales al balcón",
-    title: "Jacuzzi y balcón con vista al jardín",
-  },
   {
     src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
     alt: "Hotel BlueThree y atractivos de Chancay",
@@ -51,34 +29,9 @@ const photos = [
     title: "Espacios para descansar",
   },
   {
-    src: "/organized_photos/promotional/hotel_decorations2.jpg",
-    alt: "Habitación decorada con globos rojos y pétalos de rosa",
-    title: "Decoración de habitaciones",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
-    alt: "Baño con jacuzzi y ducha de vidrio",
-    title: "Baño con jacuzzi",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg",
-    alt: "Cama y zona de estar de la habitación",
-    title: "Habitación con vista al jardín",
-  },
-  {
-    src: "/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg",
-    alt: "Bandeja de celebración con un globo sobre la cama",
-    title: "Bandeja de celebración",
-  },
-  {
-    src: "/organized_photos/promotional/dog.jpeg",
-    alt: "Perro junto a un pastel de cumpleaños",
-    title: "Cumpleaños perruno",
-  },
-  {
-    src: tantricGardenTwoBedsCover.src,
-    alt: tantricGardenTwoBedsCover.es,
-    title: "Jacuzzi tántrica con dos camas y vista al jardín",
+    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+    alt: "Habitación con vista al atardecer",
+    title: "Vistas",
   },
 ];
 

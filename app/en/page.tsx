@@ -1,7 +1,5 @@
 "use client";
 
-import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
-
 import BlueThreeBenefits from "../components/BlueThreeBenefits";
 import HomeDiningFeature from "../components/HomeDiningFeature";
 import HomeFaq from "../components/HomeFaq";
@@ -15,26 +13,6 @@ import HomeRoomCards from "../components/HomeRoomCards";
 import Image from 'next/image'
 
 const photos = [
-  {
-    src: "/organized_photos/promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg",
-    alt: "Hotel and Chancay promo collage",
-    title: "Hotel BlueThree and Chancay",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg",
-    alt: "Bedroom with a blue bed and panoramic windows",
-    title: "Panoramic-view room",
-  },
-  {
-    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
-    alt: "Room with sunset view",
-    title: "Views",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg",
-    alt: "Bedroom with a blue bed and full-height balcony windows",
-    title: "Jacuzzi room with garden-view balcony",
-  },
   {
     src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/c6474fe1.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
     alt: "Hotel BlueThree and Chancay attractions",
@@ -51,34 +29,9 @@ const photos = [
     title: "Spaces to unwind",
   },
   {
-    src: "/organized_photos/promotional/hotel_decorations2.jpg",
-    alt: "Guest room decorated with red balloons and rose petals",
-    title: "Room decorations",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_baño2.jpeg",
-    alt: "Bathroom with jacuzzi and glass shower",
-    title: "Jacuzzi bathroom",
-  },
-  {
-    src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama.jpeg",
-    alt: "Bed and sitting area",
-    title: "Garden-view room",
-  },
-  {
-    src: "/organized_photos/dining/celebration-tray-with-balloon-booking-775109995.jpg",
-    alt: "Celebration tray with a balloon on the bed",
-    title: "Celebration tray",
-  },
-  {
-    src: "/organized_photos/promotional/dog.jpeg",
-    alt: "Dog beside a birthday cake",
-    title: "Dog birthday",
-  },
-  {
-    src: tantricGardenTwoBedsCover.src,
-    alt: tantricGardenTwoBedsCover.en,
-    title: "Tantric jacuzzi room with two beds and garden view",
+    src: "https://images.trvl-media.com/lodging/90000000/89740000/89732700/89732652/8b6c1da2.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+    alt: "Room with sunset view",
+    title: "Views",
   },
 ];
 

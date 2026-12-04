@@ -5,35 +5,34 @@ export type GalleryPhoto = {
   name: string;
   category: GalleryCategory;
   decorated?: boolean;
-  additionalCategory?: GalleryCategory;
 };
 
 type Locale = "es" | "en";
-type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string, additionalCategory?: GalleryCategory];
+type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string];
 
 const hotelPhotos: CaptionedPhoto[] = [
-  ["rooms/shared-gallery/blue-accent-bedroom-booking-775018748.jpg", "rooms", "Habitación con detalles azules", "Blue accent bedroom"],
-  ["rooms/shared-gallery/bright-bedroom-with-sofa-booking-775018756.jpg", "rooms", "Habitación luminosa con sofá", "Bright bedroom with sofa"],
+  ["rooms/blue-accent-bedroom-booking-775018748.jpg", "rooms", "Habitación con detalles azules", "Blue accent bedroom"],
+  ["rooms/bright-bedroom-with-sofa-booking-775018756.jpg", "rooms", "Habitación luminosa con sofá", "Bright bedroom with sofa"],
   ["bathrooms/whirlpool-tub-and-glass-shower-booking-775018766.jpg", "rooms", "Tina de hidromasaje y ducha de vidrio", "Whirlpool tub and glass shower"],
   ["views/bedroom-balcony-overlooking-town-booking-775018775.jpg", "hotel", "Balcón de la habitación con vista a la ciudad", "Bedroom balcony overlooking town"],
   ["exterior/hotel-front-with-flags-booking-775018899.jpg", "hotel", "Fachada del hotel con banderas", "Hotel front with flags"],
   ["amenities/wardrobe-and-robe-booking-775019235.jpg", "amenities", "Armario y bata", "Wardrobe and robe"],
   ["bathrooms/jetted-tub-beside-shower-booking-775052551.jpg", "rooms", "Tina de hidromasaje junto a la ducha", "Jetted tub beside shower"],
-  ["rooms/shared-gallery/blue-bedroom-with-balcony-doors-booking-775052612.jpg", "rooms", "Habitación azul con puertas al balcón", "Blue bedroom with balcony doors"],
-  ["rooms/shared-gallery/blue-bedroom-with-sitting-area-booking-775052613.jpg", "rooms", "Habitación azul con zona de estar", "Blue bedroom with sitting area"],
-  ["rooms/shared-gallery/blue-bedroom-with-wood-slat-divider-booking-775052851.jpg", "rooms", "Habitación azul con separador de listones de madera", "Blue bedroom with wood slat divider"],
-  ["rooms/shared-gallery/blue-bedroom-facing-mirror-booking-775052852.jpg", "rooms", "Habitación azul frente al espejo", "Blue bedroom facing mirror"],
+  ["rooms/blue-bedroom-with-balcony-doors-booking-775052612.jpg", "rooms", "Habitación azul con puertas al balcón", "Blue bedroom with balcony doors"],
+  ["rooms/blue-bedroom-with-sitting-area-booking-775052613.jpg", "rooms", "Habitación azul con zona de estar", "Blue bedroom with sitting area"],
+  ["rooms/blue-bedroom-with-wood-slat-divider-booking-775052851.jpg", "rooms", "Habitación azul con separador de listones de madera", "Blue bedroom with wood slat divider"],
+  ["rooms/blue-bedroom-facing-mirror-booking-775052852.jpg", "rooms", "Habitación azul frente al espejo", "Blue bedroom facing mirror"],
   ["amenities/mini-fridge-and-kettle-booking-775052853.jpg", "amenities", "Minibar y hervidor", "Mini-fridge and kettle"],
   ["bathrooms/double-mirror-vanity-and-shower-booking-775052854.jpg", "rooms", "Lavabo con doble espejo y ducha", "Double mirror vanity and shower"],
   ["bathrooms/vanity-through-doorway-booking-775052856.jpg", "rooms", "Lavabo visto desde la puerta", "Vanity through doorway"],
-  ["rooms/shared-gallery/blue-bedroom-from-doorway-booking-775054496.jpg", "rooms", "Habitación azul vista desde la entrada", "Blue bedroom from doorway"],
-  ["rooms/shared-gallery/blue-bedroom-with-desk-booking-775054497.jpg", "rooms", "Habitación azul con escritorio", "Blue bedroom with desk"],
+  ["rooms/blue-bedroom-from-doorway-booking-775054496.jpg", "rooms", "Habitación azul vista desde la entrada", "Blue bedroom from doorway"],
+  ["rooms/blue-bedroom-with-desk-booking-775054497.jpg", "rooms", "Habitación azul con escritorio", "Blue bedroom with desk"],
   ["bathrooms/patterned-glass-shower-booking-775054559.jpg", "rooms", "Ducha con vidrio decorado", "Patterned glass shower"],
-  ["rooms/shared-gallery/twin-beds-beside-mirror-booking-775054618.jpg", "rooms", "Dos camas individuales junto al espejo", "Twin beds beside mirror"],
-  ["rooms/shared-gallery/blue-bed-and-shelving-booking-775054930.jpg", "rooms", "Cama azul y estantería", "Blue bed and shelving"],
+  ["rooms/twin-beds-beside-mirror-booking-775054618.jpg", "rooms", "Dos camas individuales junto al espejo", "Twin beds beside mirror"],
+  ["rooms/blue-bed-and-shelving-booking-775054930.jpg", "rooms", "Cama azul y estantería", "Blue bed and shelving"],
   ["bathrooms/black-vanity-and-glass-shower-booking-775054938.jpg", "rooms", "Lavabo negro y ducha de vidrio", "Black vanity and glass shower"],
   ["amenities/wall-mounted-tv-and-air-conditioning-booking-775054942.jpg", "amenities", "Televisor de pared y aire acondicionado", "Wall mounted TV and air conditioning"],
-  ["rooms/shared-gallery/blue-bed-with-tufted-headboard-booking-775055014.jpg", "rooms", "Cama azul con cabecera capitoné", "Blue bed with tufted headboard"],
+  ["rooms/blue-bed-with-tufted-headboard-booking-775055014.jpg", "rooms", "Cama azul con cabecera capitoné", "Blue bed with tufted headboard"],
   ["amenities/wall-mounted-tv-and-wardrobe-booking-775055063.jpg", "amenities", "Televisor de pared y armario", "Wall mounted TV and wardrobe"],
   ["amenities/air-conditioner-remote-booking-775062536.jpg", "amenities", "Control del aire acondicionado", "Air conditioner remote"],
   ["events/empty-event-hall-booking-775108161.jpg", "events", "Salón de eventos vacío", "Empty event hall"],
@@ -42,55 +41,46 @@ const hotelPhotos: CaptionedPhoto[] = [
   ["events/seminar-audience-booking-775108835.jpg", "events", "Público de un seminario", "Seminar audience"],
   ["events/conference-with-banquet-tables-booking-775108838.jpg", "events", "Conferencia con mesas de banquete", "Conference with banquet tables"],
   ["events/uniformed-group-in-event-hall-booking-775108869.jpg", "events", "Grupo uniformado en el salón de eventos", "Uniformed group in event hall"],
-  ["dining/bluethree-breakfast-tray.jpg", "dining", "Bandeja de desayuno BlueThree", "BlueThree breakfast tray"],
-  ["dining/celebration-tray-with-balloon-booking-775109995.jpg", "dining", "Bandeja de celebración con un globo sobre la cama", "Celebration tray with a balloon on the bed"],
+  ["dining/eggs-toast-and-orange-juice-booking-775110956.jpg", "dining", "Huevos, tostadas y jugo de naranja", "Eggs toast and orange juice"],
   ["views/town-plaza-panorama-booking-775114048.jpg", "hotel", "Vista panorámica de la plaza", "Town plaza panorama"],
-  ["rooms/shared-gallery/bedroom-wall-art-booking-775114051.jpg", "rooms", "Cuadro decorativo en la habitación", "Bedroom wall art"],
+  ["rooms/bedroom-wall-art-booking-775114051.jpg", "rooms", "Cuadro decorativo en la habitación", "Bedroom wall art"],
   ["views/balcony-railing-and-open-landscape-booking-775114177.jpg", "hotel", "Baranda del balcón y paisaje", "Balcony railing and open landscape"],
   ["bathrooms/whirlpool-tub-close-up-booking-775117379.jpg", "rooms", "Detalle de la tina de hidromasaje", "Whirlpool tub close up"],
-  ["rooms/shared-gallery/two-beds-with-blue-runners-booking-786986045.jpg", "rooms", "Dos camas con pieceras azules", "Two beds with blue runners"],
-  ["rooms/shared-gallery/blue-bedroom-with-seating-and-plants-booking-786986062.jpg", "rooms", "Habitación azul con asientos y plantas", "Blue bedroom with seating and plants"],
+  ["rooms/two-beds-with-blue-runners-booking-786986045.jpg", "rooms", "Dos camas con pieceras azules", "Two beds with blue runners"],
+  ["rooms/blue-bedroom-with-seating-and-plants-booking-786986062.jpg", "rooms", "Habitación azul con asientos y plantas", "Blue bedroom with seating and plants"],
   ["bathrooms/round-tub-and-marble-wall-booking-794349690.jpg", "rooms", "Tina redonda y pared de mármol", "Round tub and marble wall"],
-  ["rooms/shared-gallery/window-side-banquette-and-table-booking-794349691.jpg", "rooms", "Banco y mesa junto a la ventana", "Window side banquette and table", "amenities"],
-  ["rooms/shared-gallery/bedroom-with-ring-pendant-booking-794349692.jpg", "rooms", "Habitación con lámpara de aros", "Bedroom with ring pendant"],
-  ["rooms/shared-gallery/blue-bedroom-with-mirrored-wardrobe-booking-794349708.jpg", "rooms", "Habitación azul con armario de espejo", "Blue bedroom with mirrored wardrobe"],
+  ["rooms/window-side-banquette-and-table-booking-794349691.jpg", "rooms", "Banco y mesa junto a la ventana", "Window side banquette and table"],
+  ["rooms/bedroom-with-ring-pendant-booking-794349692.jpg", "rooms", "Habitación con lámpara de aros", "Bedroom with ring pendant"],
+  ["rooms/blue-bedroom-with-mirrored-wardrobe-booking-794349708.jpg", "rooms", "Habitación azul con armario de espejo", "Blue bedroom with mirrored wardrobe"],
   ["bathrooms/glass-shower-and-chrome-fixtures-booking-794349820.jpg", "rooms", "Ducha de vidrio y grifería cromada", "Glass shower and chrome fixtures"],
   ["common-areas/wood-paneled-counter-and-stairs-tripadvisor-23-26-7a-25.jpg", "hotel", "Mostrador de madera y escaleras", "Wood paneled counter and stairs"],
   ["common-areas/illuminated-entry-corridor-tripadvisor-23-26-7a-27.jpg", "hotel", "Pasillo de entrada iluminado", "Illuminated entry corridor"],
   ["common-areas/illuminated-stairwell-tripadvisor-23-26-7a-28.jpg", "hotel", "Escalera iluminada", "Illuminated stairwell"],
   ["exterior/hotel-facade-from-below-tripadvisor-23-26-7b-b4.jpg", "hotel", "Fachada del hotel vista desde abajo", "Hotel facade from below"],
   ["exterior/hotel-facade-across-park-tripadvisor-23-4e-ab-b1.jpg", "hotel", "Fachada del hotel desde el parque", "Hotel facade across park"],
-  ["rooms/shared-gallery/blue-bed-beside-balcony-tripadvisor-2a-96-9c-6a.jpg", "rooms", "Cama azul junto al balcón", "Blue bed beside balcony"],
-  ["rooms/shared-gallery/blue-bedroom-with-open-wardrobe-tripadvisor-2a-96-9d-e5.jpg", "rooms", "Habitación azul con armario abierto", "Blue bedroom with open wardrobe"],
-  ["rooms/shared-gallery/blue-bed-by-floor-to-ceiling-windows-tripadvisor-2a-96-9d-ec.jpg", "rooms", "Cama azul junto a ventanales", "Blue bed by floor-to-ceiling windows"],
+  ["rooms/blue-bed-beside-balcony-tripadvisor-2a-96-9c-6a.jpg", "rooms", "Cama azul junto al balcón", "Blue bed beside balcony"],
+  ["rooms/blue-bedroom-with-open-wardrobe-tripadvisor-2a-96-9d-e5.jpg", "rooms", "Habitación azul con armario abierto", "Blue bedroom with open wardrobe"],
+  ["rooms/blue-bed-by-floor-to-ceiling-windows-tripadvisor-2a-96-9d-ec.jpg", "rooms", "Cama azul junto a ventanales", "Blue bed by floor-to-ceiling windows"],
   ["bathrooms/whirlpool-tub-and-shower-overview-tripadvisor-2a-b7-66-56.jpg", "rooms", "Tina de hidromasaje y ducha", "Whirlpool tub and shower overview"],
-  ["rooms/shared-gallery/blue-bedroom-at-sunset-tripadvisor-2b-cd-df-3d.jpg", "rooms", "Habitación azul al atardecer", "Blue bedroom at sunset"],
-  ["rooms/shared-gallery/blue-bed-under-ring-pendant-tripadvisor-2b-cd-df-42.jpg", "rooms", "Cama azul bajo una lámpara de aros", "Blue bed under ring pendant"],
-  ["rooms/shared-gallery/blue-bedroom-with-illuminated-wall-tripadvisor-2e-4a-8e-39.jpg", "rooms", "Habitación azul con pared iluminada", "Blue bedroom with illuminated wall"],
+  ["rooms/blue-bedroom-at-sunset-tripadvisor-2b-cd-df-3d.jpg", "rooms", "Habitación azul al atardecer", "Blue bedroom at sunset"],
+  ["rooms/blue-bed-under-ring-pendant-tripadvisor-2b-cd-df-42.jpg", "rooms", "Cama azul bajo una lámpara de aros", "Blue bed under ring pendant"],
+  ["rooms/blue-bedroom-with-illuminated-wall-tripadvisor-2e-4a-8e-39.jpg", "rooms", "Habitación azul con pared iluminada", "Blue bedroom with illuminated wall"],
+  ["promotional/hotel-and-chancay-promo-collage-tripadvisor-2e-5d-cd-35.jpg", "hotel", "Collage del hotel y Chancay", "Hotel and Chancay promo collage"],
 ];
 
-const roomCollageFiles = new Set([
-  "StandardRoom.jpeg",
-  "JuniorSuite.jpeg",
-  "DeluxeJuniorSuite.jpeg",
-  "DeluxeSuiteTwoBed.jpeg",
-  "DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
-  "GardenViewRoomWithJacuzzi.jpeg",
-  "JacuzziBalconyGardenViewSuite.jpeg",
-  "JacuzziBalconyRoomPanoramicView.jpeg",
-  "JacuzziRoomGardenView.jpeg",
-]);
+const legacyPhotos: CaptionedPhoto[] = [
+  ["amenities/Amenities.jpeg", "amenities", "Instalaciones", "Hotel facilities"],
+  ["dining/FoodMenu.jpeg", "dining", "Menú de la cafetería", "Café menu"],
+  ["events/CorporateEvents.jpeg", "events", "Eventos corporativos", "Corporate events"],
+  ["events/LoveorAnniversaryOrBirthdayDecorationServices.jpeg", "events", "Celebraciones", "Celebrations"],
+];
 
 export function getGallery(locale: Locale, rooms: { src: string; name: string }[]): GalleryPhoto[] {
-  const photos = hotelPhotos.map(([file, category, es, en, additionalCategory]) => ({
+  const photos = [...hotelPhotos, ...legacyPhotos].map(([file, category, es, en]) => ({
     src: `/organized_photos/${file}`,
     category,
-    additionalCategory,
-    decorated: category === "decorated",
+    decorated: /LoveorAnniversaryOrBirthdayDecorationServices/.test(file),
     name: locale === "es" ? es : en,
   }));
-  const roomPhotos = rooms
-    .filter(({ src }) => !roomCollageFiles.has(src.slice(src.lastIndexOf("/") + 1)))
-    .map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }));
-  return [...photos, ...roomPhotos];
+  return [...photos, ...rooms.map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }))];
 }

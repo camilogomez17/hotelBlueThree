@@ -1,11 +1,4 @@
 export const roomTranslations: Record<string, string> = {
-  "Suite junior para dos personas con escritorio, minibar y Smart TV de 32 pulgadas.": "Junior suite for two guests with a desk, minibar and 32-inch Smart TV.",
-  "Deluxe Junior con escritorio, minibar, aire acondicionado y Smart TV de 32 pulgadas.": "Deluxe Junior with a desk, minibar, air conditioning and 32-inch Smart TV.",
-  "Suite deluxe con cama de 2 plazas, Smart TV de 42 pulgadas, minibar y caja fuerte.": "Deluxe suite with a double bed, 42-inch Smart TV, minibar and safe.",
-  "Habitación con dos camas de distinto tamaño, jacuzzi, balcón y vista panorámica.": "Room with two beds of different sizes, a jacuzzi, and a balcony with a panoramic view.",
-  "Habitación para dos personas con jacuzzi, silla tántrica y vista al jardín.": "Room for two guests with a jacuzzi, tantric chair and garden view.",
-  "Habitación con jacuzzi, balcón con vista al jardín y Smart TV de 42 pulgadas.": "Room with a jacuzzi, garden-view balcony and 42-inch Smart TV.",
-  "Habitación para dos personas con jacuzzi, balcón panorámico y Smart TV de 42 pulgadas.": "Room for two guests with a jacuzzi, panoramic balcony and 42-inch Smart TV.",
   "2 Adultos + 1 niño. (menores de 18 años)": "2 adults + 1 child (under 18)", "3 adultos + 1 niño. (menores de 18 años)": "3 adults + 1 child (under 18)",
   "Jacuzzi tántrica con dos camas vista jardín": "Tantric jacuzzi room with two beds and garden view",
   "Suite junior": "Junior suite", "Deluxe Junior": "Deluxe Junior",
