@@ -1,5 +1,6 @@
 import type { LatLngTuple } from "leaflet";
 import { airportDistance, drivingRoutes, formatDrivingDistance } from "./location";
+import { hotelDisplayName } from "./site-routes";
 
 export const hotelPosition: LatLngTuple = [-11.5453985, -77.2588947];
 
@@ -97,7 +98,7 @@ export function getTouristStops(language: "es" | "en") {
   const en = language === "en";
   const hotel = {
     number: 1,
-    name: "Hotel BlueThree Chancay",
+    name: hotelDisplayName,
     description: en ? "Your starting point in Residencial Buena Vista, near Las Tres Pirámides." : "Punto de partida en la residencial Buena Vista, cerca de Las Tres Pirámides.",
     details: en ? "Reference room rate · S/ 100–180" : "Tarifa referencial por habitación · S/ 100–180",
     position: hotelPosition,

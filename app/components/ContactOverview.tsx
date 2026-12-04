@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
+import { hotelDisplayName } from "../data/site-routes";
 
 const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
@@ -18,7 +19,7 @@ const copy = {
     arrival: "Cómo llegar",
     address: "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú.",
     directions: "Cómo llegar en Google Maps",
-    mapTitle: "Mapa de Hotel BlueThree Chancay",
+    mapTitle: `Mapa de ${hotelDisplayName}`,
     photoAlt: "Collage del hotel y Chancay",
     booking: "Consulta tarifas y disponibilidad",
     bookingInfo: "Elige tus fechas en el sitio de reservas.",
@@ -38,7 +39,7 @@ const copy = {
     arrival: "Getting here",
     address: "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Peru.",
     directions: "Get directions in Google Maps",
-    mapTitle: "Map of Hotel BlueThree Chancay",
+    mapTitle: `Map of ${hotelDisplayName}`,
     photoAlt: "Hotel and Chancay promo collage",
     booking: "Check rates and availability",
     bookingInfo: "Choose your dates on the booking site.",
@@ -72,7 +73,7 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
       <div className="contact-welcome">
         <section className="section-wrap contact-page-hero" aria-labelledby="contact-title">
           <div className="contact-hero-copy">
-            <p className="eyebrow">Hotel BlueThree Chancay</p>
+            <p className="eyebrow">{hotelDisplayName}</p>
             <h1 id="contact-title">{t.title}</h1>
             <p>{t.intro}</p>
             <div className="contact-actions">

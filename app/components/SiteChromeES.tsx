@@ -1,6 +1,6 @@
 "use client";
 import { AlternateLanguageLink, LanguageChooser } from "./LanguageChooser";
-import { findSiteRoute, siteRoutes } from "../data/site-routes";
+import { hotelDisplayName, findSiteRoute, siteRoutes } from "../data/site-routes";
 
 import { expediaUrl, hotelsUrl } from "../data/hotel";
 import StayCalendar from "./StayCalendar";
@@ -70,7 +70,7 @@ export function SiteHeader() {
       <section className="hotel-search-widget" aria-label="Consulta de estadía">
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
-            <HotelHeading className="hotel-search-name">Hotel BlueThree Chancay</HotelHeading>
+            <HotelHeading className="hotel-search-name">{hotelDisplayName}</HotelHeading>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address} <span aria-hidden="true">↗</span></a>
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
@@ -108,7 +108,7 @@ export function SiteFooter({ children }: { children: React.ReactNode }) {
               <li><a href="/ubicacion">Ubicación</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peru">Perú</a></li>
               <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chancay%2C%20Huaral%2C%20Peru">Chancay</a></li>
-              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>Hotel BlueThree Chancay</Link></li>
+              <li><span aria-hidden="true">/</span><Link href={home} aria-current={pathname === home ? "page" : undefined}>{hotelDisplayName}</Link></li>
               {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
             </ol>
           </nav>

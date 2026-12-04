@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { hotelName, languageAlternates, siteUrl, type Language, type SiteRoute } from "./site-routes";
+import { hotelDisplayName, hotelName, languageAlternates, siteUrl, type Language, type SiteRoute } from "./site-routes";
 
 const socialImage = "/organized_photos/brand/logo2.jpeg";
 
@@ -13,7 +13,11 @@ export const siteMetadata: Metadata = {
   },
 };
 
-export function pageMetadata(route: SiteRoute, language: Language, copy: { title: string; description: string }): Metadata {
+export function pageMetadata(route: SiteRoute, language: Language, pageCopy: { title: string; description: string }): Metadata {
+  const copy = {
+    title: pageCopy.title.replaceAll(hotelName, hotelDisplayName),
+    description: pageCopy.description.replaceAll(hotelName, hotelDisplayName),
+  };
   const url = siteUrl + route[language];
   return {
     ...copy,
@@ -22,9 +26,9 @@ export function pageMetadata(route: SiteRoute, language: Language, copy: { title
       ...copy,
       url,
       type: "website",
-      siteName: hotelName,
+      siteName: hotelDisplayName,
       locale: language === "en" ? "en" : "es_PE",
-      images: [{ url: siteUrl + socialImage, alt: hotelName }],
+      images: [{ url: siteUrl + socialImage, alt: hotelDisplayName }],
     },
     twitter: { ...copy, card: "summary", images: [siteUrl + socialImage] },
   };

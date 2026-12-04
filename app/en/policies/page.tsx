@@ -3,12 +3,13 @@ import HotelAmenities from "../../components/HotelAmenities";
 import FeaturedAmenities from "../../components/FeaturedAmenities";
 import ForYourStay from "../../components/ForYourStay";
 import AdditionalPolicies from "../../components/AdditionalPolicies";
+import { hotelDisplayName } from "../../data/site-routes";
 
 
 export default function Politicas() {
   return <main className="template-page">
     <section className="template-page-hero">
-      <p className="eyebrow">HOTEL BLUETHREE CHANCAY</p>
+      <p className="eyebrow">{hotelDisplayName.toUpperCase()}</p>
       <h1>Hotel policies</h1>
       <p>Review the conditions for your stay.</p>
     </section>

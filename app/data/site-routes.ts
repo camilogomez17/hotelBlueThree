@@ -2,6 +2,7 @@ export type Language = "es" | "en";
 
 export const siteUrl = "https://www.hotelbluethreechancay.com";
 export const hotelName = "Hotel BlueThree Chancay";
+export const hotelDisplayName = `${hotelName} ★★★`;
 
 export const siteRoutes = {
   home: { es: "/", en: "/en", labels: { es: "Inicio", en: "Home" } },

@@ -4,11 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { getGallery } from "../data/gallery";
 import { whatsapp } from "../data/hotel";
+import { hotelDisplayName } from "../data/site-routes";
 
 const copy = {
   es: {
     title: "Reuniones y eventos",
-    intro: "Organiza una reunión de trabajo o celebra una ocasión especial en Hotel BlueThree Chancay. Cuéntanos qué tienes en mente para consultar espacios, servicios y cotizaciones.",
+    intro: `Organiza una reunión de trabajo o celebra una ocasión especial en ${hotelDisplayName}. Cuéntanos qué tienes en mente para consultar espacios, servicios y cotizaciones.`,
     options: "Planifica tu evento",
     venueFacts: ["Salón de reuniones", "Habitaciones para huéspedes", "Montaje más amplio", "Espacio total para eventos"],
     cards: [
@@ -22,7 +23,7 @@ const copy = {
   },
   en: {
     title: "Meetings and events",
-    intro: "Plan a business meeting or celebrate a special occasion at Hotel BlueThree Chancay. Tell us what you have in mind and ask about venues, services, and pricing.",
+    intro: `Plan a business meeting or celebrate a special occasion at ${hotelDisplayName}. Tell us what you have in mind and ask about venues, services, and pricing.`,
     options: "Plan your event",
     venueFacts: ["Meeting room", "Guest rooms", "Largest room setup", "Total event space"],
     cards: [
