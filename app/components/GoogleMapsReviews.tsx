@@ -1,0 +1,24 @@
+import Image from "next/image";
+import type { Language } from "../data/site-routes";
+
+const reviewsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+Hoteles+en+Chancay+%26+Huaral/@-11.5453985,-77.2614696,17z/data=!4m11!3m10!1s0x91068921449d21a5:0x7351952174e4f1fe!5m2!4m1!1i2!8m2!3d-11.5453985!4d-77.2588947!9m1!1b1!16s%2Fg%2F11rsr5p47y?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
+
+export default function GoogleMapsReviews({ language }: { language: Language }) {
+  const isSpanish = language === "es";
+
+  return (
+    <div className="google-maps-reviews">
+      <div className="google-maps-review-brand">
+        <Image src="/organized_photos/brand/google-maps.svg" width={16} height={23} alt="" />
+        <strong>Google Maps</strong>
+      </div>
+      <div>
+        <strong>{isSpanish ? "4.8 de 5" : "4.8 out of 5"}</strong>{" "}
+        <span className="google-maps-review-stars" aria-hidden="true">★★★★★</span>
+      </div>
+      <a href={reviewsUrl} target="_blank" rel="noopener noreferrer">
+        {isSpanish ? "Leer 144 opiniones en Google Maps" : "Read 144 reviews on Google Maps"} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  );
+}
