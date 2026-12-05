@@ -153,7 +153,7 @@ export default function Home() {
         </div>
         <div className="hotel-utility-panel" id="utility-panel-reviews" role="tabpanel" aria-labelledby="utility-tab-reviews" hidden={utilityTab !== "reviews"}>
           <div className="utility-mobile-review-sources">
-            <GoogleMapsReviews language="es" />
+            <GoogleMapsReviews language="es" mobile />
             <div className="utility-mobile-reviews">
               <strong>Tripadvisor</strong>
               <div className="tripadvisor-score" aria-label="Calificación mostrada: 4.9 de 5">
