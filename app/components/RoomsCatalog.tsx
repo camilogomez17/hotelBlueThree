@@ -45,11 +45,11 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
       <h1 className="py-6 text-center text-[32px] leading-tight font-bold text-[#002b55] sm:py-7 sm:text-[40px]">{en ? "Rooms and suites" : "Habitaciones y suites"}</h1>
       <div className="mb-4 sm:mb-5">
         <h2 className="pb-2 text-center text-lg font-bold text-[#002b55]">{en ? "Amenities and stay options" : "Comodidades y opciones para tu estadía"}</h2>
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base">
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-3 max-md:text-sm">
           {stayFeatures.map(feature => (
-            <li key={feature} className="flex items-center gap-1">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-              {feature}
+            <li key={feature} className="flex items-center gap-1 max-md:min-w-0 max-md:items-start max-md:gap-2">
+              <svg className="max-md:size-5 max-md:shrink-0" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              <span>{feature}</span>
             </li>
           ))}
         </ul>

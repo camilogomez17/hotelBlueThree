@@ -1455,6 +1455,7 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
   padding-block: 18px 24px;
 }
 .events-hero {
+  width: 100%;
   aspect-ratio: 2.25;
   min-height: 230px;
   border-radius: 16px;
