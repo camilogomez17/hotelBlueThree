@@ -1,5 +1,6 @@
 "use client";
 
+import HotelNameText from "./HotelNameText";
 import Image from "next/image";
 import { useState } from "react";
 import { getGallery } from "../data/gallery";
@@ -106,7 +107,7 @@ export default function EventsOverview({ language }: { language: keyof typeof co
       </div>
       <section className="section-wrap events-intro" aria-labelledby="events-title">
         <h1 id="events-title">{text.title}</h1>
-        <p>{text.intro}</p>
+        <p><HotelNameText text={text.intro} /></p>
         <div className="events-room-summary">
           <dl className="events-venue-facts">
             {text.venueFacts.map((label, index) => (

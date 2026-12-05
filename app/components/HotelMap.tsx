@@ -1,5 +1,6 @@
 "use client";
 
+import HotelNameText from "./HotelNameText";
 import { useEffect } from "react";
 import Image from "next/image";
 import L from "leaflet";
@@ -60,7 +61,7 @@ export default function HotelMap({ language = "es" }: { language?: "es" | "en" }
           <div className="bluethree-popup-content">
             <Image src="/organized_photos/brand/logo2.jpeg" alt="Hotel BlueThree" width={48} height={48} />
             <div>
-              <strong>{hotelDisplayName}</strong>
+              <strong><HotelNameText /></strong>
               <span>Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú</span>
               <a href="https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947" target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>
             </div>

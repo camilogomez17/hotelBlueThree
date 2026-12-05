@@ -1,3 +1,4 @@
+import HotelNameText from "./HotelNameText";
 import Image from "next/image";
 import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
 import { hotelDisplayName } from "../data/site-routes";
@@ -73,7 +74,7 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
       <div className="contact-welcome">
         <section className="section-wrap contact-page-hero" aria-labelledby="contact-title">
           <div className="contact-hero-copy">
-            <p className="eyebrow">{hotelDisplayName}</p>
+            <p className="eyebrow"><HotelNameText /></p>
             <h1 id="contact-title">{t.title}</h1>
             <p>{t.intro}</p>
             <div className="contact-actions">

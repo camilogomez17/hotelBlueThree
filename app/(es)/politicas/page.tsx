@@ -1,3 +1,4 @@
+import HotelNameText from "../../components/HotelNameText";
 import PolicyTabs from "@/app/components/PolicyTabs";
 import HotelAmenities from "@/app/components/HotelAmenities";
 import FeaturedAmenities from "@/app/components/FeaturedAmenities";
@@ -9,7 +10,7 @@ import { hotelDisplayName } from "../../data/site-routes";
 export default function Politicas() {
   return <main className="template-page">
     <section className="template-page-hero">
-      <p className="eyebrow">{hotelDisplayName.toUpperCase()}</p>
+      <p className="eyebrow"><HotelNameText text={hotelDisplayName.toUpperCase()} /></p>
       <h1>Políticas del hotel</h1>
       <p>Consulta las condiciones de tu estadía.</p>
     </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import HotelNameText from "../components/HotelNameText";
 import { tantricGardenTwoBedsCover } from "@/app/data/hotel";
 
 import BlueThreeBenefits from "@/app/components/BlueThreeBenefits";
@@ -12,7 +13,6 @@ import { ServicesGrid } from "@/app/components/ServicesGrid";
 import PolicyTabs from "@/app/components/PolicyTabs";
 import HomeRoomCards from "@/app/components/HomeRoomCards";
 import GoogleMapsReviews from "../components/GoogleMapsReviews";
-import { hotelDisplayName } from "../data/site-routes";
 
 import Image from 'next/image'
 
@@ -174,7 +174,7 @@ export default function Home() {
       <div className="hotel-overview-split">
       <div className="hotel-overview-info">
       <section className="filmstrip-intro" aria-label="Presentación de Hotel BlueThree">
-        <h2>{hotelDisplayName}</h2>
+        <h2><HotelNameText /></h2>
         <p>Nuestro hotel está a 6 minutos de la playa de Chancay. Disfruta de una estadía en Chancay, cerca de atractivos como el Castillo de Chancay, el Museo Municipal de Chancay, Eco Truly Park y la Reserva Nacional de Lachay. Explora nuestras habitaciones y suites, algunas con jacuzzi, balcón, vistas panorámicas, precios con desayuno incluido, servicio de traslado con transporte privado, eventos corporativos, y servicio de decoraciones de habitaciones.</p><div className="home-intro-actions"><a className="button button-dark" href="/habitaciones">Explorar habitaciones</a><a className="button button-outline" href="/ubicacion">Ver ubicación</a></div>
       </section>
 

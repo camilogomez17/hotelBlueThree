@@ -1,3 +1,4 @@
+import HotelNameText from "./HotelNameText";
 import { hotelDisplayName } from "../data/site-routes";
 
 export default async function LegalFooter({ language }: { language: "es" | "en" }) {
@@ -17,9 +18,9 @@ export default async function LegalFooter({ language }: { language: "es" | "en" 
   ];
   return <div className="footer-legal" lang={language}>
     <div className="footer-legal-links">
-      {sections.map(([title, body]) => <details key={title}><summary>{title}</summary><div className="footer-legal-copy"><p>{body}</p><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div></details>)}
+      {sections.map(([title, body]) => <details key={title}><summary>{title}</summary><div className="footer-legal-copy"><p><HotelNameText text={body} /></p><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div></details>)}
       <a href={en ? "/en/policies" : "/politicas"}>{en ? "Hotel Policies" : "Políticas del hotel"}</a>
     </div>
-    <p>© {new Date().getFullYear()} {hotelDisplayName}.</p>
+    <p>© {new Date().getFullYear()} <HotelNameText />.</p>
   </div>;
 }

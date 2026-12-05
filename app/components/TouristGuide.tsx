@@ -1,5 +1,6 @@
 "use client";
 
+import HotelNameText from "./HotelNameText";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { locationDescription } from "../data/location";
@@ -46,7 +47,7 @@ export default function TouristGuide({ language, variant = "location" }: {
             <li key={stop.number} className={active === stop.number ? "tourist-stop is-active" : "tourist-stop"}>
               <span className="tourist-number" style={{ backgroundColor: stop.color }} aria-hidden="true">{stop.number}</span>
               <div>
-                <h3>{stop.name}</h3>
+                <h3><HotelNameText text={stop.name} /></h3>
                 <p>{stop.description}</p>
                 <p className="tourist-details">{stop.details}</p>
                 {stop.mapNote && <p>{stop.mapNote}</p>}

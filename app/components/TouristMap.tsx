@@ -1,5 +1,6 @@
 "use client";
 
+import HotelNameText from "./HotelNameText";
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMapEvents } from "react-leaflet";
@@ -56,7 +57,7 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
         <Popup className="bluethree-popup">
           <div className="bluethree-popup-content">
             <div>
-              <strong>{stop.number}. {stop.name}</strong>
+              <strong>{stop.number}. <HotelNameText text={stop.name} /></strong>
               <span>{stop.details}</span>
               {stop.mapNote && <span>{stop.mapNote}</span>}
               {stop.directions && <a href={stop.directions} target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>}
