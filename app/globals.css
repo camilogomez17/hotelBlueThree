@@ -326,7 +326,11 @@ a{color:inherit;text-decoration:none}
 .google-maps-review-brand{display:flex;align-items:center;gap:6px;line-height:1;font-size:16px}
 .google-maps-review-stars{color:#805600;white-space:nowrap}
 .google-maps-reviews a{color:#003b71;font-size:12px;text-decoration:underline;text-underline-offset:3px}
-.hotel-utility-panel .google-maps-reviews{align-items:center;margin-top:12px;font-size:14px}
+.utility-mobile-review-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.utility-mobile-review-sources .google-maps-reviews{align-items:center;font-size:14px}
+.utility-mobile-review-sources .utility-mobile-reviews{flex-direction:column;justify-content:flex-start;gap:2px}
+.utility-mobile-review-sources .utility-mobile-reviews > strong{display:flex;align-items:center;min-height:23px}
+.utility-mobile-review-sources .utility-mobile-reviews a{font-size:12px}
 
 /* Tripadvisor identity and rating */
 .utility-reviews{align-items:flex-start;gap:2px}
@@ -2330,5 +2334,20 @@ body #home-faq-heading { color: #000 !important; }
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+:is(.room-card, .blue-rooms-list) .room-name-trigger {
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+}
+
+@media (hover: hover) {
+  :is(.room-card, .blue-rooms-list) .room-name-trigger:hover {
+    background-color: #e9eff3;
   }
 }

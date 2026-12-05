@@ -5,11 +5,12 @@ import { rooms, whatsapp } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
 import Link from "next/link";
 import Image from "next/image";
+import { siteRoutes } from "../data/site-routes";
 import RoomDetailsDialog from "./RoomDetailsDialog";
 
 export default function HomeRoomCards({ language = "es" }: { language?: "es" | "en" }) {
   const en = language === "en";
-  const roomPath = en ? "/en/rooms" : "/habitaciones";
+  const roomPath = siteRoutes.rooms[language];
   const translate = (value: string) => en ? roomTranslations[value] ?? value : value;
   const [selected, setSelected] = useState<(typeof rooms)[number] | null>(null);
 
@@ -35,7 +36,7 @@ export default function HomeRoomCards({ language = "es" }: { language?: "es" | "
           const highlights = room.features.filter(feature => /personas|adultos|Aire acondicionado|Minibar/i.test(feature) && !(room.src.includes("DoubleBedRoomJacuzzi") && feature === "Minibar"));
           return (
             <article className="room-card" key={room.name + room.src}>
-              <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3" style={{ margin: 0 }}>{name}</h3>
+              <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3" style={{ margin: 0 }}><Link className="room-name-trigger" href={`${roomPath}?room=${room.id}`} aria-haspopup="dialog">{name}</Link></h3>
               <Image
                 width={1200}
                 height={800}

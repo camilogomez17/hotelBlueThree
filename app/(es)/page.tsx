@@ -113,6 +113,7 @@ export default function Home() {
       <aside className="hotel-utility-rail" aria-label="Información y contacto del hotel">
         <div className="hotel-utility-inner">
           <div className="utility-review-sources">
+            <GoogleMapsReviews language="es" />
             <div className="utility-reviews">
               <div className="tripadvisor-brand" aria-label="Tripadvisor">
                 <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Logotipo de Tripadvisor">
@@ -131,7 +132,6 @@ export default function Home() {
               </div>
               <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a>
             </div>
-            <GoogleMapsReviews language="es" />
           </div>
           <div className="utility-contact">
             <div><strong>Llamar</strong><a href="tel:+51914046710">+51 914 046 710</a></div>
@@ -152,8 +152,16 @@ export default function Home() {
           <button type="button" role="tab" id="utility-tab-arrival" aria-controls="utility-panel-arrival" aria-selected={utilityTab === "arrival"} className={utilityTab === "arrival" ? "is-active" : ""} onClick={() => setUtilityTab("arrival")}><span aria-hidden="true">◷</span>Horarios</button>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-reviews" role="tabpanel" aria-labelledby="utility-tab-reviews" hidden={utilityTab !== "reviews"}>
-          <div className="utility-mobile-reviews"><strong>Tripadvisor</strong><span className="tripadvisor-circles" aria-label="Calificación mostrada: 4.9 de 5"><i/><i/><i/><i/><i/></span><strong>4.9</strong><a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a></div>
-          <GoogleMapsReviews language="es" />
+          <div className="utility-mobile-review-sources">
+            <GoogleMapsReviews language="es" />
+            <div className="utility-mobile-reviews">
+              <strong>Tripadvisor</strong>
+              <div className="tripadvisor-score" aria-label="Calificación mostrada: 4.9 de 5">
+                <span className="tripadvisor-circles" aria-hidden="true"><i/><i/><i/><i/><i/></span><strong>4.9</strong>
+              </div>
+              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Leer opiniones ↗</a>
+            </div>
+          </div>
         </div>
         <div className="hotel-utility-panel" id="utility-panel-contact" role="tabpanel" aria-labelledby="utility-tab-contact" hidden={utilityTab !== "contact"}>
           <div className="utility-mobile-contact"><a href="tel:+51914046710">Llamar: +51 914 046 710</a><a href="mailto:bluethreechancay@gmail.com">bluethreechancay@gmail.com</a></div>

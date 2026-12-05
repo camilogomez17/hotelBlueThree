@@ -19,6 +19,7 @@ const tantricGardenGallery = [
 
 export const rooms = [
   {
+    id: "junior-suite",
     "src": "/organized_photos/rooms/suite-junior/JuniorSuite.jpeg",
     "quantity": 4,
     "name": "Suite junior",
@@ -50,6 +51,7 @@ export const rooms = [
     ]
   },
   {
+    id: "deluxe-junior",
     "src": "/organized_photos/rooms/deluxe-junior/DeluxeJuniorSuite.jpeg",
     "quantity": 4,
     "name": "Deluxe Junior",
@@ -80,6 +82,7 @@ export const rooms = [
     ]
   },
   {
+    id: "deluxe-suite",
     "src": "/organized_photos/rooms/suite-deluxe/DeluxeSuiteTwoBed.jpeg",
     "quantity": 1,
     "name": "Suite deluxe",
@@ -110,6 +113,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-balcony-panoramic-two-beds",
     "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic-two-beds/DoubleBedRoomJacuzziBalconyPanoramicView.jpeg",
     "quantity": 3,
     "name": "Jacuzzi con dos camas, balcón y vista panorámica",
@@ -146,6 +150,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-tantric-garden-two-beds",
     "src": tantricGardenTwoBedsCover.src,
     "quantity": 2,
     "name": "Jacuzzi tántrica con dos camas vista jardín",
@@ -175,6 +180,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-tantric-garden",
     "src": "/organized_photos/rooms/jacuzzi-tantric-garden-view/GardenViewRoomWithJacuzzi.jpeg",
     "gallery": tantricGardenGallery,
     "quantity": 1,
@@ -203,6 +209,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-balcony-garden",
     "src": "/organized_photos/rooms/jacuzzi-balcony-garden-view/JacuzziBalconyGardenViewSuite.jpeg",
     "gallery": [
       { src: "/organized_photos/rooms/jacuzzi-balcony-garden-view/jacuzzi_balcon_vista_jardin_cama_vista_ventana.jpeg", es: "Dormitorio con cama azul y ventanales al balcón", en: "Bedroom with a blue bed and full-height balcony windows" },
@@ -236,6 +243,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-balcony-panoramic",
     "src": "/organized_photos/rooms/jacuzzi-balcony-panoramic/JacuzziBalconyRoomPanoramicView.jpeg",
     "gallery": [
       { src: "/organized_photos/rooms/jacuzzi-balcony-panoramic/jacuzzi_panorama_balcon5.jpeg", es: "Dormitorio con cama azul y ventanales panorámicos", en: "Bedroom with a blue bed and panoramic windows" },
@@ -269,6 +277,7 @@ export const rooms = [
     ]
   },
   {
+    id: "jacuzzi-tantric-garden-suite",
     "src": "/organized_photos/rooms/jacuzzi-tantric-garden-view/JacuzziRoomGardenView.jpeg",
     "gallery": tantricGardenGallery,
     "quantity": 1,
