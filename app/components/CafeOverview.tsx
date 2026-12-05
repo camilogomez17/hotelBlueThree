@@ -6,6 +6,10 @@ const copy = {
     photoAlt: "Bandeja de desayuno con café, fruta, pan y jugo de naranja",
     title: "Cafetería y bebidas",
     intro: "Descubre el menú de Cafetería BlueThree. Desayunos, jugos y bebidas para acompañar tu estadía.",
+    mobileIntro: "Disfruta de la Cafetería BlueThree durante tu estadía.",
+    mealHeading: "Desayuno incluido y opciones de comida",
+    mealDetails: "Consulta al hotel qué incluye el desayuno de tu reserva y qué comidas están disponibles.",
+    mealContact: "Escríbenos por WhatsApp",
     breakfast: "Desayuno",
     price: "Desayuno incluido con la habitación. Opciones adicionales con cargo.",
     priceLabel: "Precio",
@@ -20,6 +24,10 @@ const copy = {
     photoAlt: "Breakfast tray with coffee, fruit, bread, and orange juice",
     title: "Café and drinks",
     intro: "Discover the BlueThree Café menu: breakfasts, juices and drinks to enjoy during your stay.",
+    mobileIntro: "Enjoy the BlueThree Café during your stay.",
+    mealHeading: "Included breakfast and meal options",
+    mealDetails: "Ask the hotel what breakfast includes with your booking and which meals are available.",
+    mealContact: "Message us on WhatsApp",
     breakfast: "Breakfast",
     price: "Breakfast is included with your room. Additional options are available for a fee.",
     priceLabel: "Price",
@@ -68,7 +76,13 @@ export default function CafeOverview({ language }: { language: keyof typeof copy
       </div>
       <section className="cafe-overview-heading section-wrap">
         <h1>{text.title}</h1>
-        <p>{text.intro}</p>
+        <p className="hidden md:block">{text.intro}</p>
+        <p className="md:hidden">{text.mobileIntro}</p>
+      </section>
+      <section className="section-wrap py-8 text-center md:hidden" aria-labelledby="cafe-meal-contact">
+        <h2 id="cafe-meal-contact" className="mb-2 text-xl font-bold text-[#002b55]">{text.mealHeading}</h2>
+        <p className="mx-auto mb-4 max-w-prose">{text.mealDetails}</p>
+        <a className="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">{text.mealContact}</a>
       </section>
       <section className="cafe-overview-band" aria-labelledby="cafe-breakfast-heading cafe-dining-heading">
         <div className="section-wrap cafe-overview-grid">
