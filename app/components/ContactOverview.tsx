@@ -56,9 +56,9 @@ const socials = [
   { name: "TikTok", href: "https://www.tiktok.com/@hotelbluethreechancay" },
 ];
 
-function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+function ExternalLink({ href, children, className, label }: { href: string; children: React.ReactNode; className?: string; label?: string }) {
   return (
-    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+    <a className={className} href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
       {children} <span aria-hidden="true">↗</span>
     </a>
   );
@@ -124,8 +124,8 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
         <section aria-labelledby="contact-reviews">
           <h2 id="contact-reviews">{t.reviews}</h2>
           <div className="contact-provider-links">
-            <ExternalLink href={mapsUrl}>{t.googleReviews}</ExternalLink>
-            <ExternalLink href={tripAdvisor}>{t.tripReviews}</ExternalLink>
+            <ExternalLink href={mapsUrl} label={t.googleReviews}>Google</ExternalLink>
+            <ExternalLink href={tripAdvisor} label={t.tripReviews}>Tripadvisor</ExternalLink>
           </div>
         </section>
       </div>
