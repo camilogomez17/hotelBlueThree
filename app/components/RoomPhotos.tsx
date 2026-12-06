@@ -4,10 +4,12 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { rooms } from "../data/hotel";
 
-export default function RoomPhotos({ room, name, language }: {
+export default function RoomPhotos({ room, name, language, sizes = "(max-width: 682px) calc(100vw - 4rem), 602px", eager = false }: {
   room: (typeof rooms)[number];
   name: string;
   language: "es" | "en";
+  sizes?: string;
+  eager?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -21,7 +23,8 @@ export default function RoomPhotos({ room, name, language }: {
       className="block aspect-7/4 w-full shrink-0 object-cover"
       src={photo.src}
       alt={photo[language]}
-      sizes="(max-width: 682px) calc(100vw - 4rem), 602px"
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
     />
   );
 
@@ -79,20 +82,6 @@ export default function RoomPhotos({ room, name, language }: {
           </svg>
         </button>
       ))}
-      <div className="absolute bottom-2 left-1/2 hidden -translate-x-1/2 rounded-full bg-black/80 px-1 md:flex">
-        {photos.map(({ src }, index) => (
-          <button
-            key={src}
-            type="button"
-            aria-label={photoPosition(index)}
-            aria-current={index === active ? "true" : undefined}
-            onClick={() => setActive(index)}
-            className="grid size-6 cursor-pointer place-items-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white"
-          >
-            <span aria-hidden="true" className={`size-2.5 rounded-full border border-white ${index === active ? "bg-white" : ""}`} />
-          </button>
-        ))}
-      </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{photoPosition(active)}. {photo[language]}</p>
     </div>
   );

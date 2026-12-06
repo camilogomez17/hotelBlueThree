@@ -3,7 +3,6 @@
 import { Suspense, useState } from "react";
 import { rooms, whatsapp } from "../data/hotel";
 import { roomTranslations } from "../data/roomTranslations";
-import Image from "next/image";
 import LinkedRoomDialog from "./LinkedRoomDialog";
 import RoomDetailsDialog from "./RoomDetailsDialog";
 import RoomPhotos from "./RoomPhotos";
@@ -78,19 +77,7 @@ export default function RoomsCatalog({ language = "es" }: { language?: "es" | "e
             const highlights = [room.features.filter(f => /cama/i.test(f)).map(tr).join(" + "), ...room.features.filter(f => /personas|adultos|Aire acondicionado|Minibar/i.test(f) && !(room.src.includes("DoubleBedRoomJacuzzi") && f === "Minibar")).map(tr)].filter(Boolean);
             return <li key={room.name + room.src} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#d7e0e8] bg-white">
               <h3 className="flex min-h-[76px] shrink-0 items-center px-4 py-3 text-lg leading-snug font-bold"><button type="button" className="room-name-trigger" aria-haspopup="dialog" onClick={() => setSelected(room)}>{tr(room.name)}</button></h3>
-              {category !== "all" && room.gallery?.length > 1 ? (
-                <RoomPhotos key={room.name + category} room={room} name={tr(room.name)} language={language} />
-              ) : (
-                <Image
-                  width={1200}
-                  height={800}
-                  className="block aspect-7/4 w-full shrink-0 object-cover"
-                  src={room.gallery?.[0]?.src ?? room.src}
-                  alt={room.gallery?.[0]?.[language] ?? tr(room.name)}
-                  sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  loading={index < 2 ? "eager" : "lazy"}
-                />
-              )}
+              <RoomPhotos key={room.id + category} room={room} name={tr(room.name)} language={language} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" eager={index < 2} />
               <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
                 <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <button
