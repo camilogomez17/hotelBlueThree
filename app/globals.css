@@ -2253,9 +2253,9 @@ main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hote
   }
 }
 
-/* Homepage policy categories: swipe horizontally on mobile. */
+/* Shared policy categories: swipe horizontally on mobile. */
 @media (max-width: 767px) {
-  .home-policies-section .policy-tabs-list {
+  .policy-tabs-list {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: minmax(125px, 42%);
@@ -2263,7 +2263,7 @@ main.hotel-home > :is(section, .hotel-overview-split, .hotel-utility-rail, .hote
     scroll-snap-type: x mandatory;
     overscroll-behavior-inline: contain;
   }
-  .home-policies-section .policy-tab {
+  .policy-tab {
     scroll-snap-align: start;
     min-height: 112px;
   }
