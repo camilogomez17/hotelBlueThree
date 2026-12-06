@@ -65,7 +65,7 @@ export function GalleryViewer({
   }, [hasDecoratedPhotos]);
   const copy = labels[locale];
   const photos = category === "all"
-    ? allPhotos
+    ? [...allPhotos].sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category))
     : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category || photo.additionalCategory === category);
   const selectedPhoto = selected === null ? undefined : photos[selected];
 
