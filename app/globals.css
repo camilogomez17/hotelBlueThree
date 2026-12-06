@@ -324,7 +324,7 @@ a{color:inherit;text-decoration:none}
 .utility-review-sources{display:flex;align-items:flex-start;gap:12px 22px;flex-wrap:wrap}
 .google-maps-reviews{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .google-maps-review-brand{display:flex;align-items:center;gap:6px;line-height:1;font-size:16px}
-.hotel-name-stars{color:#ffeb00;white-space:nowrap}
+.hotel-name-stars{color:#c99a16;white-space:nowrap}
 .google-maps-review-stars{color:#805600;white-space:nowrap}
 .google-maps-reviews a{color:#003b71;font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .utility-mobile-review-sources{display:grid;justify-content:center;gap:8px}
