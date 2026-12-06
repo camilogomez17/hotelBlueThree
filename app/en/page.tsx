@@ -113,20 +113,10 @@ export default function Home() {
 
       <aside className="hotel-utility-rail" aria-label="Hotel information and contact">
         <div className="hotel-utility-inner">
-          <div className="utility-review-sources">
-            <GoogleMapsReviews language="en" />
-            <div className="utility-reviews">
-              <div className="tripadvisor-brand" aria-label="Tripadvisor">
-                <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label="Tripadvisor logo">
-                  <path d="M6 9 1 6l9-1C17 1 31 1 38 5l9 1-5 3c2 3 3 6 3 10a12 12 0 0 1-21 8A12 12 0 0 1 3 19c0-4 1-7 3-10Z" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round"/>
-                  <circle cx="15" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
-                  <circle cx="33" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
-                  <circle cx="15" cy="18" r="3" fill="currentColor"/>
-                  <circle cx="33" cy="18" r="3" fill="currentColor"/>
-                  <path d="m21 26 3 4 3-4" fill="#ffca31" stroke="currentColor" strokeWidth="1.5"/>
-                </svg>
-                <strong>Tripadvisor</strong>
-              </div>
+          <div className="utility-mobile-review-sources">
+            <GoogleMapsReviews language="en" mobile />
+            <div className="utility-mobile-reviews">
+              <strong>Tripadvisor</strong>
               <div className="tripadvisor-score" aria-label="Displayed rating: 4.9 out of 5">
                 <span className="tripadvisor-circles" aria-hidden="true"><i/><i/><i/><i/><i/></span>
                 <strong>4.9</strong>
