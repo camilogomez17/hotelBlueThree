@@ -12,7 +12,7 @@ export default function Politicas() {
     <section className="template-page-hero">
       <p className="eyebrow"><HotelNameText text={hotelDisplayName.toUpperCase()} /></p>
       <h1>Hotel policies</h1>
-      <p>Review the conditions for your stay.</p>
+      <p>Information about the conditions of your stay. Confirm the current policies with reception before booking.</p>
     </section>
     <section className="section-wrap hotel-policies-page">
       <HotelAmenities language="en" />
