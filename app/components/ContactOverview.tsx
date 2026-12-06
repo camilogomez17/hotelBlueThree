@@ -119,10 +119,10 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
           </div>
         </section>
         <section aria-labelledby="contact-reviews">
-          <h2 id="contact-reviews">{t.reviews}</h2>
-          <div className="utility-review-sources flex-col sm:flex-row items-center sm:items-start">
-            <GoogleMapsReviews language={language} />
-            <div className="utility-reviews">
+          <h2 id="contact-reviews" className="text-center">{t.reviews}</h2>
+          <div className="utility-mobile-review-sources">
+            <GoogleMapsReviews language={language} mobile />
+            <div className="utility-mobile-reviews">
               <div className="tripadvisor-brand" aria-label="Tripadvisor">
                 <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label={language === "es" ? "Logotipo de Tripadvisor" : "Tripadvisor logo"}>
                   <path d="M6 9 1 6l9-1C17 1 31 1 38 5l9 1-5 3c2 3 3 6 3 10a12 12 0 0 1-21 8A12 12 0 0 1 3 19c0-4 1-7 3-10Z" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round"/>
