@@ -50,7 +50,7 @@ function MenuSection({ title, note, items }: { title: string; note?: string; ite
 export default function Gastronomia() {
   return <main className="template-page cafe-page">
     <CafeOverview language="en" />
-    <section className="section-wrap cafe-menu hidden md:block" aria-label="BlueThree Café menu">
+    <section className="section-wrap cafe-menu hidden" aria-label="BlueThree Café menu">
       <div className="cafe-menu-intro"><p className="eyebrow">MENU · BLUETHREE CAFÉ</p><h2>Explore our menu</h2><p>Prices in Peruvian soles (S/).</p></div>
       <div className="cafe-menu-grid">
         <div className="cafe-menu-column">
