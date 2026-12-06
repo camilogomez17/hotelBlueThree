@@ -5,7 +5,7 @@ import { useState } from "react";
 type Language = "es" | "en";
 const policyContent = {
   es: [
-    { title: "Tarifas y cargos", icon: "S/", body: "Los precios se expresan en Soles Peruanos." },
+    { title: "Tarifas y cargos", icon: "$", body: "Los precios se expresan en Soles Peruanos." },
     { title: "Familias y niños", icon: "♧", body: "Los niños de hasta 5 años se alojan sin cargo adicional en la habitación de sus padres, compartiendo la cama con ellos." },
     { title: "Estacionamiento", icon: "P", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "Disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Estacionamiento vigilado", "Disponible"], ["Estacionamiento techado", "Disponible"], ["Entradas y salidas múltiples", "Disponible"], ["Información adicional", "Servicio las 24 horas"]] },
     { title: "Mascotas", icon: "♧", body: "Sí se admiten mascotas." },
@@ -13,7 +13,7 @@ const policyContent = {
     { title: "Wi-Fi", icon: "⌁", body: "Wi-Fi gratuito en las habitaciones y en el vestíbulo." },
   ],
   en: [
-    { title: "Fees and charges", icon: "S/", body: "Prices are quoted in Peruvian soles." },
+    { title: "Fees and charges", icon: "$", body: "Prices are quoted in Peruvian soles." },
     { title: "Families and kids", icon: "♧", body: "Children up to 5 years old stay free in their parents' room when sharing a bed with their parents." },
     { title: "Parking", icon: "P", rows: [["Self-parking", "Complimentary"], ["Valet parking", "Available"], ["EV charging", "Not available"], ["Secured parking", "Available"], ["Covered parking", "Available"], ["In/out privileges", "Available"], ["Other parking information", "24-hour service"]] },
     { title: "Pets", icon: "♧", body: "Pets are allowed." },
