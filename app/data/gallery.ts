@@ -12,6 +12,11 @@ type Locale = "es" | "en";
 type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string, additionalCategory?: GalleryCategory];
 
 const hotelPhotos: CaptionedPhoto[] = [
+  ["promotional/hotel_decorations.jpg", "decorated", "Habitación con globos rojos y pétalos en el piso", "Room with red balloons and petals on the floor"],
+  ["promotional/hotel_decorations1.jpg", "decorated", "Decoración de cumpleaños con globos morados y dorados", "Birthday decorations with purple and gold balloons"],
+  ["promotional/hotel_decorations2.jpg", "decorated", "Habitación con globos rojos y un corazón de pétalos", "Room with red balloons and a heart made of petals"],
+  ["promotional/hotel_decorations3.jpg", "decorated", "Globos rojos y pétalos junto a los ventanales", "Red balloons and petals beside the windows"],
+  ["promotional/hotel_decorations4.jpg", "decorated", "Decoración romántica con globos y un letrero de Te quiero", "Romantic decorations with balloons and a Te quiero sign"],
   ["rooms/shared-gallery/blue-accent-bedroom-booking-775018748.jpg", "rooms", "Habitación con detalles azules", "Blue accent bedroom"],
   ["rooms/shared-gallery/bright-bedroom-with-sofa-booking-775018756.jpg", "rooms", "Habitación luminosa con sofá", "Bright bedroom with sofa"],
   ["bathrooms/whirlpool-tub-and-glass-shower-booking-775018766.jpg", "rooms", "Tina de hidromasaje y ducha de vidrio", "Whirlpool tub and glass shower"],
