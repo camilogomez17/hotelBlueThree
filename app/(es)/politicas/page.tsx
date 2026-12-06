@@ -15,6 +15,7 @@ export default function Politicas() {
       <p>Información sobre las condiciones de estadía. Confirma las políticas vigentes con recepción antes de reservar.</p>
     </section>
     <section className="section-wrap hotel-policies-page">
+      <div className="hotel-policy-times"><div><span>CHECK-IN</span><strong>2:00 p. m.</strong></div><div><span>CHECK-OUT</span><strong>11:00 a. m.</strong></div><div><span>HORARIO DE SILENCIO</span><strong>10:30 p. m. – 9:00 a. m.</strong></div></div>
       <HotelAmenities language="es" />
       <FeaturedAmenities language="es" />
       <ForYourStay language="es" />

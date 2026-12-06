@@ -15,6 +15,7 @@ export default function Politicas() {
       <p>Information about the conditions of your stay. Confirm the current policies with reception before booking.</p>
     </section>
     <section className="section-wrap hotel-policies-page">
+      <div className="hotel-policy-times"><div><span>CHECK-IN</span><strong>2:00 p.m.</strong></div><div><span>CHECK-OUT</span><strong>11:00 a.m.</strong></div><div><span>QUIET HOURS</span><strong>10:30 p.m. – 9:00 a.m.</strong></div></div>
       <HotelAmenities language="en" />
       <FeaturedAmenities language="en" />
       <ForYourStay language="en" />
