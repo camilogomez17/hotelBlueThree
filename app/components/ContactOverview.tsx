@@ -1,11 +1,10 @@
 import GoogleMapsReviews from "./GoogleMapsReviews";
 import HotelNameText from "./HotelNameText";
 import Image from "next/image";
-import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
+import { tripAdvisor, whatsapp } from "../data/hotel";
 import { hotelDisplayName } from "../data/site-routes";
 
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
-const bookingUrl = "https://www.booking.com/hotel/pe/tres-arboles-azules.html";
 const email = "bluethreechancay@gmail.com";
 
 const copy = {
@@ -22,8 +21,9 @@ const copy = {
     directions: "Cómo llegar en Google Maps",
     mapTitle: `Mapa de ${hotelDisplayName}`,
     photoAlt: "Collage del hotel y Chancay",
-    booking: "Consulta tarifas y disponibilidad",
-    bookingInfo: "Elige tus fechas en el sitio de reservas.",
+    booking: "Reserva directamente con nosotros",
+    bookingInfo: "Consulta nuestras tarifas y coordina tu estadía por WhatsApp.",
+    bookingAction: "Reservar por WhatsApp",
     reviews: "Opiniones de huéspedes",
     socials: "Síguenos",
   },
@@ -40,8 +40,9 @@ const copy = {
     directions: "Get directions in Google Maps",
     mapTitle: `Map of ${hotelDisplayName}`,
     photoAlt: "Hotel and Chancay promo collage",
-    booking: "Check rates and availability",
-    bookingInfo: "Choose your dates on the booking site.",
+    booking: "Book directly with us",
+    bookingInfo: "Ask about our rates and arrange your stay through WhatsApp.",
+    bookingAction: "Book via WhatsApp",
     reviews: "Guest reviews",
     socials: "Follow us",
   },
@@ -108,14 +109,11 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
         </section>
       </div>
       <div className="section-wrap contact-page-resources">
-        <section aria-labelledby="contact-booking">
+        <section aria-labelledby="contact-booking" className="flex flex-col items-center gap-4 text-center">
           <h2 id="contact-booking">{t.booking}</h2>
-          <p>{t.bookingInfo}</p>
-          <div className="contact-provider-links">
-            <ExternalLink href={bookingUrl}>Booking.com</ExternalLink>
-            <ExternalLink href={expediaUrl}>Expedia</ExternalLink>
-            <ExternalLink href={hotelsUrl}>Hotels.com</ExternalLink>
-            <ExternalLink href={tripAdvisor}>Tripadvisor</ExternalLink>
+          <p className="m-0">{t.bookingInfo}</p>
+          <div className="flex w-full justify-center pt-2">
+            <ExternalLink href={whatsapp} className="button button-dark">{t.bookingAction}</ExternalLink>
           </div>
         </section>
         <section aria-labelledby="contact-reviews">
