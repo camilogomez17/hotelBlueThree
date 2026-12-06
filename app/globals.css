@@ -1642,7 +1642,7 @@ main.events-page :is(h1,h2,h3) {
 }
 .events-celebration-inner {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
 }
@@ -1652,7 +1652,7 @@ main.events-page :is(h1,h2,h3) {
 }
 .events-celebration-carousel {
   width: 100%;
-  max-width: 360px;
+  max-width: 432px;
   justify-self: center;
 }
 .events-celebration-controls {

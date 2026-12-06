@@ -159,7 +159,7 @@ export default function EventsOverview({ language }: { language: keyof typeof co
           <div className="events-celebration-carousel" role="group" aria-label={es ? "Fotos de celebraciones" : "Celebration photos"}>
             <div className="events-celebration-photo">
               <Image key={celebrationPhoto.src} src={celebrationPhoto.src} alt={celebrationPhoto.name} fill
-                sizes="(max-width: 432px) 100vw, 360px" />
+                sizes="(max-width: 464px) 100vw, 432px" />
             </div>
             <div className="events-celebration-controls">
               <button type="button" onClick={() => moveCelebration(-1)} aria-label={es ? "Foto anterior de celebraciones" : "Previous celebration photo"}>‹</button>
