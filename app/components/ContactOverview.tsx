@@ -1,9 +1,9 @@
+import GoogleMapsReviews from "./GoogleMapsReviews";
 import HotelNameText from "./HotelNameText";
 import Image from "next/image";
 import { expediaUrl, hotelsUrl, tripAdvisor, whatsapp } from "../data/hotel";
 import { hotelDisplayName } from "../data/site-routes";
 
-const mapsUrl = "https://www.google.com/maps?cid=8309586758402896382";
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-11.5453985%2C-77.2588947";
 const bookingUrl = "https://www.booking.com/hotel/pe/tres-arboles-azules.html";
 const email = "bluethreechancay@gmail.com";
@@ -25,8 +25,6 @@ const copy = {
     booking: "Consulta tarifas y disponibilidad",
     bookingInfo: "Elige tus fechas en el sitio de reservas.",
     reviews: "Opiniones de huéspedes",
-    googleReviews: "Ver opiniones en Google",
-    tripReviews: "Leer opiniones en Tripadvisor",
     socials: "Síguenos",
   },
   en: {
@@ -45,8 +43,6 @@ const copy = {
     booking: "Check rates and availability",
     bookingInfo: "Choose your dates on the booking site.",
     reviews: "Guest reviews",
-    googleReviews: "See reviews on Google",
-    tripReviews: "Read reviews on Tripadvisor",
     socials: "Follow us",
   },
 };
@@ -124,9 +120,26 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
         </section>
         <section aria-labelledby="contact-reviews">
           <h2 id="contact-reviews">{t.reviews}</h2>
-          <div className="contact-provider-links">
-            <ExternalLink href={mapsUrl} label={t.googleReviews}>Google</ExternalLink>
-            <ExternalLink href={tripAdvisor} label={t.tripReviews}>Tripadvisor</ExternalLink>
+          <div className="utility-review-sources flex-col sm:flex-row items-center sm:items-start">
+            <GoogleMapsReviews language={language} />
+            <div className="utility-reviews">
+              <div className="tripadvisor-brand" aria-label="Tripadvisor">
+                <svg className="tripadvisor-owl" viewBox="0 0 48 32" role="img" aria-label={language === "es" ? "Logotipo de Tripadvisor" : "Tripadvisor logo"}>
+                  <path d="M6 9 1 6l9-1C17 1 31 1 38 5l9 1-5 3c2 3 3 6 3 10a12 12 0 0 1-21 8A12 12 0 0 1 3 19c0-4 1-7 3-10Z" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round"/>
+                  <circle cx="15" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
+                  <circle cx="33" cy="18" r="7" fill="#fff" stroke="currentColor" strokeWidth="2"/>
+                  <circle cx="15" cy="18" r="3" fill="currentColor"/>
+                  <circle cx="33" cy="18" r="3" fill="currentColor"/>
+                  <path d="m21 26 3 4 3-4" fill="#ffca31" stroke="currentColor" strokeWidth="1.5"/>
+                </svg>
+                <strong>Tripadvisor</strong>
+              </div>
+              <div className="tripadvisor-score" aria-label={language === "es" ? "Calificación indicada: 4.9 de 5" : "Displayed rating: 4.9 out of 5"}>
+                <span className="tripadvisor-circles" aria-hidden="true"><i/><i/><i/><i/><i/></span>
+                <strong>4.9</strong>
+              </div>
+              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{language === "es" ? "Leer opiniones" : "Read reviews"} ↗</a>
+            </div>
           </div>
         </section>
       </div>
