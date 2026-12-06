@@ -25,7 +25,7 @@ export default function FeaturedAmenities({ language }: { language: "es" | "en" 
   const item = items[active];
   return (
     <section className="featured-amenities featured-service-gallery" aria-labelledby="featured-amenities-title">
-      <h2 id="featured-amenities-title">{es ? "Servicios destacados" : "Featured amenities"}</h2>
+      <h2 id="featured-amenities-title">{es ? "Experiencias BlueThree" : "BlueThree experiences"}</h2>
       <div className="filmstrip-frame" id="featured-amenities">
         <div className="filmstrip-track">
           {[-1, 0, 1].map(offset => {

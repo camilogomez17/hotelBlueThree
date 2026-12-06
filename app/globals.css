@@ -1323,42 +1323,42 @@ main.hotel-home .filmstrip-intro p{font-size:16px;line-height:22px}
 .home-policies-section .home-policies-more .button:hover{background:var(--blue-dark);border-color:var(--blue-dark);text-decoration:underline}
 
 /* Hilton-inspired visual normalization; no content or behavior changes. */
-:root{--ref-border:#d9dfe4;--ref-muted:#525252;--ref-panel:#f5f8fa;--ref-radius:4px}
+:root{--bluethree-border:#d9dfe4;--bluethree-muted:#525252;--bluethree-panel:#f5f8fa;--bluethree-radius:6px}
 main .section-wrap h2{letter-spacing:normal;line-height:1.3}
 main .section-wrap h3{letter-spacing:normal;line-height:1.4}
-main .button{justify-content:center;gap:12px;min-height:44px;border-radius:var(--ref-radius)}
+main .button{justify-content:center;gap:12px;min-height:44px;border-radius:var(--bluethree-radius)}
 main .button-dark{border:1px solid var(--blue)}
 main .button-outline{border:1px solid var(--blue)}
-main .button-outline:hover{background:var(--ref-panel)}
-.site-header .header-cta{border-radius:var(--ref-radius)}
+main .button-outline:hover{background:var(--bluethree-panel)}
+.site-header .header-cta{border-radius:var(--bluethree-radius)}
 .main-nav a{text-underline-offset:5px}
 .main-nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px}
-.site-footer .footer-breadcrumbs{border-color:var(--ref-border)}
+.site-footer .footer-breadcrumbs{border-color:var(--bluethree-border)}
 .site-footer .footer-column a{line-height:24px;text-underline-offset:3px}
 .hotel-utility-inner{line-height:1.5;gap:16px}
-.hotel-utility-rail,.hotel-utility-mobile{border-color:var(--ref-border)}
-.home-room-card,.content-card,.home-policy-card{border-radius:var(--ref-radius);border-color:var(--ref-border)}
+.hotel-utility-rail,.hotel-utility-mobile{border-color:var(--bluethree-border)}
+.home-room-card,.content-card,.home-policy-card{border-radius:var(--bluethree-radius);border-color:var(--bluethree-border)}
 .home-room-card-body{gap:12px}
 .home-room-card h3{line-height:1.4}
-.home-room-card-body > .home-room-book{border-radius:var(--ref-radius)}
+.home-room-card-body > .home-room-book{border-radius:var(--bluethree-radius)}
 .bluethree-benefit-icon{flex-shrink:0}
 .bluethree-benefits-list a{line-height:1.5}
-.policy-tabs{border-color:var(--ref-border);margin-top:24px}
-.policy-tabs-list{border-color:var(--ref-border)}
+.policy-tabs{border-color:var(--bluethree-border);margin-top:24px}
+.policy-tabs-list{border-color:var(--bluethree-border)}
 .policy-tab{font-weight:700;line-height:1.4}
 .policy-tab-panel{line-height:1.5}
 .hotel-amenities-category h3{line-height:1.4}
 .hotel-amenities-category li{line-height:1.5}
-.featured-amenity-tile{border-radius:var(--ref-radius)}
-.hotel-accessibility-modal{border-radius:var(--ref-radius)}
+.featured-amenity-tile{border-radius:var(--bluethree-radius)}
+.hotel-accessibility-modal{border-radius:var(--bluethree-radius)}
 .hotel-accessibility-modal-body>p{border-top:0;padding-top:0;margin:0 0 16px}
 .hotel-policy-accordion summary{line-height:1.5}
 .hotel-policy-accordion-content{line-height:1.5}
 .template-page-hero h1{letter-spacing:normal;line-height:1.3}
 .template-page-hero>p:last-child{line-height:1.5}
 .content-gallery-filters{gap:8px;flex-wrap:wrap;scroll-margin-top:160px}
-.content-gallery-filter{border-radius:var(--ref-radius);font-weight:700;line-height:1.5;min-height:44px}
-.content-gallery-item{border-radius:var(--ref-radius)}
+.content-gallery-filter{border-radius:var(--bluethree-radius);font-weight:700;line-height:1.5;min-height:44px}
+.content-gallery-item{border-radius:var(--bluethree-radius)}
 .hotel-location-info .hotel-location-facts>div,.hotel-location-info .hotel-location-nearby>li{line-height:1.5}
 .cafe-menu-item-main p{line-height:1.5}
 .content-card-body p{line-height:1.5}

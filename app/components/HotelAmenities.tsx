@@ -115,7 +115,7 @@ export function HotelAccessibility({ language }: { language: Language }) {
             <button type="button" className="hotel-accessibility-modal-close" onClick={() => dialog.current?.close()} aria-label={es ? "Cerrar" : "Close"}>×</button>
           </div>
           <div className="hotel-accessibility-modal-body">
-            <p>{es ? "Nos esforzamos por ofrecer una estadía cómoda a todos los huéspedes. Si tienes preguntas adicionales sobre las características de accesibilidad del hotel o alguna solicitud relacionada con una discapacidad, comunícate directamente con la recepción del hotel." : "We strive to provide a comfortable stay for every guest. If you have additional questions about the hotel's accessibility features or a request related to a disability of any kind, please contact the hotel directly and select the option to reach the front desk."}</p>
+            <p>{es ? "Antes de reservar, consulta con recepción de BlueThree sobre tus necesidades de accesibilidad. Nuestro equipo puede ayudarte a confirmar las características disponibles para tu estadía." : "Before booking, contact BlueThree reception about your accessibility needs. Our team can help confirm which features are available for your stay."}</p>
             <hr />
             <div className="hotel-accessibility-available">
               <h3>{es ? "Características de accesibilidad por confirmar con el hotel:" : "Accessibility features to confirm with the hotel:"}</h3>
