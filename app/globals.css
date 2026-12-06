@@ -1492,6 +1492,11 @@ main.cafe-page > .cafe-menu{background:#fff;box-shadow:none;clip-path:none;paddi
   max-width: none;
   background: #eef3f7;
 }
+.events-intro #events-title {
+  background: #07385f;
+  padding: 16px 20px;
+  border-radius: 4px;
+}
 .events-room-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -2299,6 +2304,8 @@ body h3 { font-size: clamp(19px, 2vw, 24px) !important; }
 body h4 { font-size: 18px !important; }
 body h5 { font-size: 16px !important; }
 body #events-celebration-title,
+body #events-title,
+body .bluethree-events :is(h1,h2),
 body #bluethree-benefits-title,
 body .bluethree-benefits :is(h1,h2,h3,h4,h5),
 body .hero :is(h1,h2,h3,h4,h5),
