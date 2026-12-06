@@ -20,9 +20,66 @@ const categories = {
   ],
 };
 
-const availableAssistance = {
-  es: ["Recepción 24 horas", "Llave digital"],
-  en: ["24-hour reception", "Digital Key"],
+const featuresToConfirm = {
+  "es": [
+    "Mostrador de conserjería accesible",
+    "Cafetería del hotel accesible",
+    "Salas de reuniones accesibles",
+    "Plazas de estacionamiento accesibles para automóviles",
+    "Entrada pública accesible",
+    "Rampa de acceso desde la entrada del hotel hasta el área de reuniones/el salón de fiestas",
+    "Mostrador de recepción accesible",
+    "Ruta accesible desde la entrada pública hasta la recepción",
+    "Alarmas sonoras",
+    "Apertura automática de la puerta de la habitación desde el interior",
+    "Puertas de baño de al menos 32 pulgadas de ancho",
+    "Barras de apoyo en el baño",
+    "Instrucciones de evacuación de emergencia a menor altura",
+    "Mirilla de la puerta a menor altura",
+    "Estacionamiento únicamente con servicio de valet",
+    "Estacionamiento accesible para furgonetas",
+    "Transporte accesible para personas con discapacidades disponible con previo aviso"
+  ],
+  "en": [
+    "Accessible concierge desk",
+    "Accessible hotel cafeteria",
+    "Accessible meeting rooms",
+    "Accessible parking spaces for cars",
+    "Accessible public entrance",
+    "Access ramp from the hotel entrance to the meeting area or ballroom",
+    "Accessible reception desk",
+    "Accessible route from the public entrance to reception",
+    "Audible alarms",
+    "Automatic opening of guest room doors from the inside",
+    "Bathroom doors at least 32 inches wide",
+    "Bathroom grab bars",
+    "Lowered emergency evacuation instructions",
+    "Lowered door peephole",
+    "Valet-only parking",
+    "Van-accessible parking",
+    "Accessible transportation for guests with disabilities available with advance notice"
+  ]
+};
+
+const unavailableFeatures = {
+  "es": [
+    "Ascensores accesibles",
+    "Habitaciones accesibles para personas con discapacidades motrices, con puertas de entrada o paso que ofrecen un ancho libre de 32 pulgadas",
+    "Rampa de acceso desde la entrada del hotel hasta las habitaciones accesibles para personas con discapacidades",
+    "Dispositivos de audición asistida para reuniones, disponibles a solicitud",
+    "Teletipo (TTY) para uso de los huéspedes",
+    "Ducha con acceso para silla de ruedas",
+    "Instalaciones de ejercicio accesibles"
+  ],
+  "en": [
+    "Accessible elevators",
+    "Mobility-accessible rooms with entry or passage doors providing 32 inches of clear width",
+    "Access ramp from the hotel entrance to accessible guest rooms",
+    "Assistive listening devices for meetings, available on request",
+    "Teletypewriter (TTY) for guest use",
+    "Wheelchair-accessible shower",
+    "Accessible exercise facilities"
+  ]
 };
 
 export default function HotelAmenities({ language }: { language: Language }) {
@@ -61,8 +118,13 @@ export function HotelAccessibility({ language }: { language: Language }) {
             <p>{es ? "Nos esforzamos por ofrecer una estadía cómoda a todos los huéspedes. Si tienes preguntas adicionales sobre las características de accesibilidad del hotel o alguna solicitud relacionada con una discapacidad, comunícate directamente con la recepción del hotel." : "We strive to provide a comfortable stay for every guest. If you have additional questions about the hotel's accessibility features or a request related to a disability of any kind, please contact the hotel directly and select the option to reach the front desk."}</p>
             <hr />
             <div className="hotel-accessibility-available">
-              <h3>{es ? "Servicios de apoyo disponibles:" : "Available support services:"}</h3>
-              <ul>{availableAssistance[language].map(feature => <li key={feature}>{feature}</li>)}</ul>
+              <h3>{es ? "Características de accesibilidad por confirmar con el hotel:" : "Accessibility features to confirm with the hotel:"}</h3>
+              <ul>{featuresToConfirm[language].map(feature => <li key={feature}>{feature}</li>)}</ul>
+            </div>
+            <hr />
+            <div className="hotel-accessibility-unavailable">
+              <h3>{es ? "Las siguientes características no están disponibles:" : "The following features are not available:"}</h3>
+              <ul>{unavailableFeatures[language].map(feature => <li key={feature}>{feature}</li>)}</ul>
             </div>
           </div>
         </dialog>
