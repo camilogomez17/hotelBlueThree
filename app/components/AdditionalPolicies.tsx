@@ -65,6 +65,42 @@ export default function AdditionalPolicies({ language }: { language: "es" | "en"
             </dl>
           </div>
         </details>
+        <details open>
+          <summary>{es ? "Horario de silencio" : "Quiet hours"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "Para una estadía cómoda, respeta el horario de silencio de 10:30 p. m. a 9:00 a. m." : "For a comfortable stay, please observe quiet hours from 10:30 p.m. to 9:00 a.m."}</p>
+          </div>
+        </details>
+        <details open>
+          <summary>{es ? "Confidencialidad" : "Confidentiality"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "El hotel indica que protege la información personal proporcionada por sus huéspedes, incluidos los datos de contacto y de pago." : "The hotel states that it protects personal information supplied by guests, including contact and payment details."}</p>
+          </div>
+        </details>
+        <details open>
+          <summary>{es ? "Identificación" : "Identification"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "Se requiere una identificación física válida para registrarse. No se aceptan fotografías del documento." : "A valid physical identification document is required at check-in. Photographs of identification are not accepted."}</p>
+          </div>
+        </details>
+        <details open>
+          <summary>{es ? "Prohibición de fumar" : "Smoking restrictions"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "No se permite fumar en las habitaciones; únicamente en áreas exteriores. Fumar en la habitación está sujeto a una multa de S/ 250." : "Smoking is prohibited in guest rooms and permitted only in outdoor areas. Smoking in a room is subject to a S/ 250 fine."}</p>
+          </div>
+        </details>
+        <details open>
+          <summary>{es ? "Venta responsable de alcohol" : "Responsible alcohol service"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "El hotel puede limitar la venta de bebidas alcohólicas a personas en evidente estado de ebriedad para proteger a huéspedes y personal." : "The hotel may restrict alcohol sales to visibly intoxicated individuals to protect guests and staff."}</p>
+          </div>
+        </details>
+        <details open>
+          <summary>{es ? "Registro de huéspedes extranjeros" : "Foreign guest registration"} <span aria-hidden="true" /></summary>
+          <div className="hotel-policy-accordion-content">
+            <p>{es ? "Los huéspedes extranjeros deben registrar sus datos y presentar un pasaporte físico vigente si ingresaron como turistas, o un documento de residencia legal." : "Foreign guests must register their details and present a valid physical passport if visiting as tourists, or proof of legal residency."}</p>
+          </div>
+        </details>
       </div>
     </div>
   );
