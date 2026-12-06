@@ -1,3 +1,4 @@
+import PolicyTabs from "../../components/PolicyTabs";
 import AdditionalPolicies from "../../components/AdditionalPolicies";
 import HotelAmenities from "../../components/HotelAmenities";
 import ForYourStay from "../../components/ForYourStay";
@@ -19,6 +20,7 @@ export default function HotelInformationPage() {
     </section>
     <section className="section-wrap hotel-information-policies" aria-labelledby="hotel-information-policies">
       <h2 className="hotel-our-policies-heading" id="hotel-information-policies">Our policies</h2>
+      <PolicyTabs language="en" />
       <AdditionalPolicies language="en" />
     </section>
   </main>;
