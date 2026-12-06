@@ -5,7 +5,7 @@ import { useState } from "react";
 type Language = "es" | "en";
 const policyContent = {
   es: [
-    { title: "Tarifas y cargos", icon: "$", body: "Las tarifas se expresan en dólares estadounidenses (USD). Conforme a la normativa tributaria peruana, se aplicará un IGV del 18 % a los residentes del Perú y a los visitantes extranjeros cuya permanencia supere los 60 días. Este impuesto no está incluido en la tarifa publicada y se abonará directamente en el hotel. Los porcentajes impositivos están sujetos a cambios según la legislación vigente." },
+    { title: "Tarifas y cargos", icon: "$", body: "Conforme a la normativa tributaria peruana, se aplicará un IGV del 18 % a los residentes del Perú y a los visitantes extranjeros cuya permanencia supere los 60 días. Este impuesto no está incluido en la tarifa publicada y se abonará directamente en el hotel. Los porcentajes impositivos están sujetos a cambios según la legislación vigente." },
     { title: "Familias y niños", icon: "♧", body: "Los niños de hasta 5 años se alojan sin cargo adicional en la habitación de sus padres, compartiendo la cama con ellos." },
     { title: "Estacionamiento", icon: "P", rows: [["Estacionamiento propio", "Gratuito"], ["Servicio de valet", "Disponible"], ["Carga de vehículos eléctricos", "No disponible"], ["Estacionamiento vigilado", "Disponible"], ["Estacionamiento techado", "Disponible"], ["Entradas y salidas múltiples", "Disponible"], ["Información adicional", "Servicio las 24 horas"]] },
     { title: "Mascotas", icon: "♧", body: "Sí se admiten mascotas." },
@@ -13,7 +13,7 @@ const policyContent = {
     { title: "Wi-Fi", icon: "⌁", body: "Wi-Fi gratuito en las habitaciones y en el vestíbulo." },
   ],
   en: [
-    { title: "Fees and charges", icon: "$", body: "Rates are quoted in US dollars (USD). Under Peruvian tax regulations, an 18% IGV (value-added tax) applies to residents of Peru and foreign visitors staying longer than 60 days. This tax is not included in the published rate and is payable directly at the hotel. Tax percentages are subject to changes in applicable legislation." },
+    { title: "Fees and charges", icon: "$", body: "Under Peruvian tax regulations, an 18% IGV (value-added tax) applies to residents of Peru and foreign visitors staying longer than 60 days. This tax is not included in the published rate and is payable directly at the hotel. Tax percentages are subject to changes in applicable legislation." },
     { title: "Families and kids", icon: "♧", body: "Children up to 5 years old stay free in their parents' room when sharing a bed with their parents." },
     { title: "Parking", icon: "P", rows: [["Self-parking", "Complimentary"], ["Valet parking", "Available"], ["EV charging", "Not available"], ["Secured parking", "Available"], ["Covered parking", "Available"], ["In/out privileges", "Available"], ["Other parking information", "24-hour service"]] },
     { title: "Pets", icon: "♧", body: "Pets are allowed." },
