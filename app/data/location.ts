@@ -1,3 +1,4 @@
+import { localeTags, type Locale } from "./locales";
 // Driving estimates from the hotel pin, checked on 2026-11-29 with the
 // FOSSGIS OpenStreetMap car router: https://routing.openstreetmap.de/about.html
 export const drivingRoutes = {
@@ -24,8 +25,8 @@ export const locationDescription = {
   en: "Hotel BlueThree is located in Chancay, in the Buena Vista residential area near Las Tres Pirámides, between Tilos and Torre Blanca.",
 };
 
-export function formatDrivingDistance(distance: number, language: "es" | "en") {
-  const format = new Intl.NumberFormat(language === "en" ? "en-US" : "es-PE", {
+export function formatDrivingDistance(distance: number, language: Locale) {
+  const format = new Intl.NumberFormat(language === "en" ? "en-US" : localeTags[language], {
     style: "unit",
     unit: "kilometer",
     maximumFractionDigits: 1,

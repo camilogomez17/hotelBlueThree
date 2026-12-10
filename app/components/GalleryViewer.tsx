@@ -1,4 +1,6 @@
 "use client";
+import type { Locale } from "../data/locales";
+import { localizeCopy } from "../data/full-translations";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -52,7 +54,7 @@ export function GalleryViewer({
   locale,
 }: {
   photos: GalleryPhoto[];
-  locale: keyof typeof labels;
+  locale: Locale;
 }) {
   const [category, setCategory] = useState<GalleryCategory | "all">("all");
   const [selected, setSelected] = useState<number | null>(null);
@@ -63,7 +65,7 @@ export function GalleryViewer({
     window.addEventListener("hashchange", sync);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync); };
   }, [hasDecoratedPhotos]);
-  const copy = labels[locale];
+  const copy = localizeCopy(locale, labels[locale === "es" ? "es" : "en"]);
   const photos = category === "all"
     ? [...allPhotos].sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category))
     : allPhotos.filter((photo) => category === "decorated" ? photo.decorated : photo.category === category || photo.additionalCategory === category);

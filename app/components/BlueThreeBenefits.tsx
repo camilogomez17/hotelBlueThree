@@ -1,3 +1,6 @@
+import type { Locale } from "../data/locales";
+import { localizedPath } from "../data/locales";
+import { translate } from "../data/full-translations";
 import Link from "next/link";
 
 const icons = [
@@ -9,15 +12,15 @@ const icons = [
   <><path d="M4 8h16v12H4zM8 8V5h8v3M4 13h16"/><path d="M10 16h4"/></>,
 ];
 
-export default function BlueThreeBenefits({language}:{language:"es"|"en"}) {
-  const english=language==="en";
+export default function BlueThreeBenefits({language}:{language: Locale}) {
+  const english=language !== "es";
   const items=english?[
-    ["Digital Key","/en/hotel-information#digital-key"],
-    ["Explore our rooms","/en/rooms"],
-    ["Room decoration","/en/gallery#decorated"],
-    ["Discover amenities","/en/hotel-information"],
-    ["Explore our location","/en/location"],
-    ["Ask about special stays","/en/contact"]
+    [translate(language, "Digital Key"),localizedPath("information", language) + "#digital-key"],
+    [translate(language, "Explore our rooms"),localizedPath("rooms", language)],
+    [translate(language, "Room decoration"),localizedPath("gallery", language) + "#decorated"],
+    [translate(language, "Discover amenities"),localizedPath("information", language)],
+    [translate(language, "Explore our location"),localizedPath("location", language)],
+    [translate(language, "Ask about special stays"),localizedPath("contact", language)]
   ]:[
     ["Llave digital","/informacion-del-hotel#digital-key"],
     ["Explora nuestras habitaciones","/habitaciones"],

@@ -1,4 +1,7 @@
 "use client";
+import type { Locale } from "../data/locales";
+import { localizedPath, localeTags, pathForLocale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import HotelNameText from "./HotelNameText";
 import { AlternateLanguageLink, LanguageChooser } from "./LanguageChooser";
 import { findSiteRoute, siteRoutes } from "../data/site-routes";
@@ -16,8 +19,8 @@ const mapsUrl = "https://www.google.com/maps/place/Hotel+BlueThree+Chancay+%7C+H
 const address = "Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú";
 
 
-export function SiteHeader() {
- const HotelHeading = usePathname() === siteRoutes.home.en ? "h1" : "p";
+export function SiteHeader({ language = "en" }: { language?: Locale }) {
+ const HotelHeading = usePathname() === localizedPath("home", language) ? "h1" : "p";
  const [menuOpen,setMenuOpen]=useState(false);
  const [rooms,setRooms]=useState(1);
  const [today,setToday]=useState("");
@@ -41,33 +44,33 @@ export function SiteHeader() {
  const message=`Hello, I would like to inquire about rates and availability.\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nRooms: ${rooms}`;
  return <>
       <header className="site-header">
-        <div className="hotel-top-navigation"><button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+        <div className="hotel-top-navigation"><button className="menu-toggle" type="button" aria-label={menuOpen ? translate(language, "Close menu") : translate(language, "Open menu")} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
               <span></span><span></span><span></span>
-            </button><LanguageChooser language="en" /></div>
+            </button><LanguageChooser language={language} /></div>
         <div className="header-inner">
-          <a className="brand" href="/en" aria-label="Hotel BlueThree, go to homepage" onClick={() => setMenuOpen(false)}>
+          <a className="brand" href={localizedPath("home", language)} aria-label={translate(language, "Hotel BlueThree, go to homepage")} onClick={() => setMenuOpen(false)}>
             <Image className="brand-logo" src="/organized_photos/brand/logo2.jpeg" alt="" width={88} height={88} onError={(event) => { event.currentTarget.style.display = "none"; event.currentTarget.nextElementSibling?.classList.remove("brand-fallback-hidden"); }} /><span className="brand-mark brand-fallback-hidden" aria-hidden="true">B<span>3</span></span>
             
           </a>
-          <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label="Main navigation">
-            <a href="/en" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="/en/rooms" onClick={() => setMenuOpen(false)}>Rooms</a>
-            <a href="/en/hotel-information" onClick={() => setMenuOpen(false)}>Hotel Information</a>
-            <a href="/en/gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
-            <a href="/en/location" onClick={() => setMenuOpen(false)}>Location</a>
-            <a href="/en/dining" onClick={() => setMenuOpen(false)}>Café</a>
-            <a href="/en/events" onClick={() => setMenuOpen(false)}>Events</a>
-            <a href="/en/contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <nav className={menuOpen ? "main-nav is-open" : "main-nav"} id="main-navigation" aria-label={translate(language, "Main navigation")}>
+            <a href={localizedPath("home", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Home")}</a>
+            <a href={localizedPath("rooms", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Rooms")}</a>
+            <a href={localizedPath("information", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Hotel Information")}</a>
+            <a href={localizedPath("gallery", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Gallery")}</a>
+            <a href={localizedPath("location", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Location")}</a>
+            <a href={localizedPath("dining", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Café")}</a>
+            <a href={localizedPath("events", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Events")}</a>
+            <a href={localizedPath("contact", language)} onClick={() => setMenuOpen(false)}>{translate(language, "Contact")}</a>
           </nav>
           <div className="header-actions">
             
-            <a className="header-cta" href="https://wa.me/message/IPFK3E5CKTNGK1" target="_blank" rel="noopener noreferrer">Book <span aria-hidden="true">↗</span></a>
+            <a className="header-cta" href="https://wa.me/message/IPFK3E5CKTNGK1" target="_blank" rel="noopener noreferrer">{translate(language, "Book")}<span aria-hidden="true">↗</span></a>
             
           </div>
         </div>
       </header>
 
-      <section className="hotel-search-widget" aria-label="Stay inquiry">
+      <section className="hotel-search-widget" aria-label={translate(language, "Stay inquiry")}>
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
             <HotelHeading className="hotel-search-name"><HotelNameText /></HotelHeading>
@@ -77,68 +80,68 @@ export function SiteHeader() {
             event.preventDefault();
             if(validDates) window.open("https://wa.me/51914046710?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
           }}>
-            <StayCalendar locale="en-US" today={today} checkIn={checkIn} checkOut={checkOut} onCheckIn={date=>{
+            <StayCalendar locale={language === "en" ? "en-US" : localeTags[language]} today={today} checkIn={checkIn} checkOut={checkOut} onCheckIn={date=>{
               setCheckIn(date);
               if(!checkOut || checkOut<=date) setCheckOut(nextDay(date));
             }} onCheckOut={setCheckOut}/>
             <label className="hotel-bed-choice">
-              <span className="sr-only">Number of rooms</span>
+              <span className="sr-only">{translate(language, "Number of rooms")}</span>
               <select value={rooms} onChange={event=>setRooms(Number(event.target.value))}>
-                {Array.from({length:16},(_,index)=>index+1).map(count=><option key={count} value={count}>{count} {count===1 ? "room" : "rooms"}</option>)}
+                {Array.from({length:16},(_,index)=>index+1).map(count=><option key={count} value={count}>{count} {count===1 ? translate(language, "room") : translate(language, "rooms")}</option>)}
               </select>
             </label>
-            <button className="hotel-search-submit" type="submit" disabled={!validDates}>Check prices ↗</button>
+            <button className="hotel-search-submit" type="submit" disabled={!validDates}>{translate(language, "Check prices ↗")}</button>
           </form>
         </div>
-        <p className="hotel-search-disclaimer">Dates are shown in Peru local time. Confirm availability, rates and conditions directly with the hotel.</p>
+        <p className="hotel-search-disclaimer">{translate(language, "Dates are shown in Peru local time. Confirm availability, rates and conditions directly with the hotel.")}</p>
       </section>
 
  </>;
 }
-export function SiteFooter({ children }: { children: React.ReactNode }) {
+export function SiteFooter({ children, language = "en" }: { children: React.ReactNode; language?: Locale }) {
  const pathname = usePathname().replace(/\/$/, "") || "/";
- const home = siteRoutes.home.en;
+ const home = localizedPath("home", language);
  const links = Object.values(siteRoutes).filter(route => route !== siteRoutes.policies);
  const pageLabel = findSiteRoute(pathname)?.labels.en;
  return (
       <footer className="site-footer">
         <div className="footer-breadcrumbs">
-          <nav aria-label="Breadcrumb" className="footer-breadcrumbs-inner">
+          <nav aria-label={translate(language, "Breadcrumb")} className="footer-breadcrumbs-inner">
             <ol>
-              <li><a href="/en/location">Location</a></li>
-              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peru">Peru</a></li>
-              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chancay%2C%20Huaral%2C%20Peru">Chancay</a></li>
+              <li><a href={localizedPath("location", language)}>{translate(language, "Location")}</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Peru">{translate(language, "Peru")}</a></li>
+              <li><span aria-hidden="true">/</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Chancay%2C%20Huaral%2C%20Peru">{translate(language, "Chancay")}</a></li>
               <li><span aria-hidden="true">/</span><a href={home} aria-current={pathname === home ? "page" : undefined}><HotelNameText /></a></li>
-              {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{pageLabel}</span></li>}
+              {pathname !== home && pageLabel && <li><span aria-hidden="true">/</span><span aria-current="page">{translate(language, pageLabel)}</span></li>}
             </ol>
           </nav>
         </div>
         <div className="footer-inner">
           <div className="footer-split">
           <div className="footer-help">
-            <h2>How can we help?</h2>
-            <HotelInformationContact language="en" />
+            <h2>{translate(language, "How can we help?")}</h2>
+            <HotelInformationContact language={language} />
           </div>
           <div className="footer-main">
             <div className="footer-column">
 
-              {links.map(({ en: href, labels }) => <a key={href} href={href}>{labels.en}</a>)}
+              {links.map(route => <a key={route.en} href={pathForLocale(route, language)}>{translate(language, route.labels.en)}</a>)}
             </div>
             <div className="footer-column">
 
-              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">Book on Tripadvisor ↗</a>
-              <a href="https://www.booking.com/searchresults.html?aid=390156&amp;label=duc511jc-10CAsosQFCE3RyZXMtYXJib2xlcy1henVsZXNIM1gDaKcCiAEBmAEzuAEHyAEP2AED6AEB-AEBiAIBqAIBuAKmhYjYBsACAdICJGVlNTI4NjhkLTY0YTUtNDg3MS1hZGRlLWI3ZTEwYTE5YWVlZtgCAeACAQ&amp;redirected=1&amp;city=-341519&amp;highlighted_hotels=15241340&amp;hlrd=user_sh&amp;source=hotel&amp;keep_landing=1" target="_blank" rel="noopener noreferrer">Book on Booking.com ↗</a>
-              <a href={expediaUrl} target="_blank" rel="noopener noreferrer">Book on Expedia ↗</a>
-              <a href={hotelsUrl} target="_blank" rel="noopener noreferrer">Book on Hotels.com ↗</a>
-              <a href={linktree} target="_blank" rel="noopener noreferrer">Contact the hotel ↗</a>
-              <a href="/en/policies">Hotel policies</a>
+              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{translate(language, "Book on Tripadvisor ↗")}</a>
+              <a href="https://www.booking.com/searchresults.html?aid=390156&amp;label=duc511jc-10CAsosQFCE3RyZXMtYXJib2xlcy1henVsZXNIM1gDaKcCiAEBmAEzuAEHyAEP2AED6AEB-AEBiAIBqAIBuAKmhYjYBsACAdICJGVlNTI4NjhkLTY0YTUtNDg3MS1hZGRlLWI3ZTEwYTE5YWVlZtgCAeACAQ&amp;redirected=1&amp;city=-341519&amp;highlighted_hotels=15241340&amp;hlrd=user_sh&amp;source=hotel&amp;keep_landing=1" target="_blank" rel="noopener noreferrer">{translate(language, "Book on Booking.com ↗")}</a>
+              <a href={expediaUrl} target="_blank" rel="noopener noreferrer">{translate(language, "Book on Expedia ↗")}</a>
+              <a href={hotelsUrl} target="_blank" rel="noopener noreferrer">{translate(language, "Book on Hotels.com ↗")}</a>
+              <a href={linktree} target="_blank" rel="noopener noreferrer">{translate(language, "Contact the hotel ↗")}</a>
+              <a href={localizedPath("policies", language)}>{translate(language, "Hotel policies")}</a>
             </div>
             
           </div>
           </div>
           <div className="footer-bottom">
-            <AlternateLanguageLink language="en" />
-            <a href="/en">Back to top ↑</a>
+            <AlternateLanguageLink language={language} />
+            <a href={localizedPath("home", language)}>{translate(language, "Back to top ↑")}</a>
           </div>
         </div>
         {children}

@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import HotelNameText from "./HotelNameText";
 import { useEffect } from "react";
 import Image from "next/image";
@@ -18,7 +20,7 @@ const pin = L.divIcon({
   popupAnchor: [0, -37],
 });
 
-function Fullscreen({ en }: { en: boolean }) {
+function Fullscreen({ language }: { language: Locale }) {
   const map = useMap();
   useEffect(() => {
     const control = new L.Control({ position: "topright" });
@@ -27,7 +29,7 @@ function Fullscreen({ en }: { en: boolean }) {
       const button = L.DomUtil.create("button", "", wrapper);
       button.type = "button";
       button.textContent = "⛶";
-      button.title = en ? "Toggle fullscreen" : "Pantalla completa";
+      button.title = language !== "es" ? translate(language, "Toggle fullscreen") : "Pantalla completa";
       button.setAttribute("aria-label", button.title);
       L.DomEvent.disableClickPropagation(wrapper);
       button.addEventListener("click", () => {
@@ -45,17 +47,17 @@ function Fullscreen({ en }: { en: boolean }) {
       control.remove();
       document.removeEventListener("fullscreenchange", resize);
     };
-  }, [map, en]);
+  }, [map, language]);
   return null;
 }
 
-export default function HotelMap({ language = "es" }: { language?: "es" | "en" }) {
-  const en = language === "en";
+export default function HotelMap({ language = "es" }: { language?: Locale }) {
+  const en = language !== "es";
   return (
     <MapContainer className="bluethree-leaflet" center={position} zoom={16} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
-      <ZoomControl position="bottomright" />
-      <Fullscreen en={en} />
+      <ZoomControl position="bottomright" zoomInTitle={en ? translate(language, "Zoom in") : "Acercar"} zoomOutTitle={en ? translate(language, "Zoom out") : "Alejar"} />
+      <Fullscreen language={language} />
       <Marker position={position} icon={pin} title={hotelDisplayName} />
         <Popup position={position} offset={[0, -37]} className="bluethree-popup" closeButton={false} closeOnClick={false} closeOnEscapeKey={false} autoClose={false} autoPan={false} maxWidth={300} minWidth={180}>
           <div className="bluethree-popup-content">
@@ -63,7 +65,7 @@ export default function HotelMap({ language = "es" }: { language?: "es" | "en" }
             <div>
               <strong><HotelNameText /></strong>
               <span>Residencial Buena Vista – Las Tres Pirámides, Chancay 15130, Perú</span>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947" target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=-11.5453985,-77.2588947" target="_blank" rel="noopener noreferrer">{en ? translate(language, "Directions ↗") : "Cómo llegar ↗"}</a>
             </div>
           </div>
         </Popup>

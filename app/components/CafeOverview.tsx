@@ -1,3 +1,5 @@
+import { localizeCopy } from "../data/full-translations";
+import type { Locale } from "../data/locales";
 import Image from "next/image";
 import { whatsapp } from "../data/hotel";
 
@@ -58,8 +60,8 @@ function DiningIcon({ name }: { name: keyof typeof icons }) {
 
 const amenityIcons = ["cafe", "roomService", "specialDiets", "kids", "accessibility"] as const;
 
-export default function CafeOverview({ language }: { language: keyof typeof copy }) {
-  const text = copy[language];
+export default function CafeOverview({ language }: { language: Locale }) {
+  const text = localizeCopy(language, copy[language === "es" ? "es" : "en"]);
 
   return (
     <>

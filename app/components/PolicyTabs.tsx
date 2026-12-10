@@ -1,8 +1,10 @@
 "use client";
 
+import type { Locale } from "../data/locales";
+import { translate, localizeCopy } from "../data/full-translations";
 import { useState } from "react";
 
-type Language = "es" | "en";
+type Language = Locale;
 const policyContent = {
   es: [
     { title: "Tarifas y cargos", icon: "$", body: "Conforme a la normativa tributaria peruana, se aplicará un IGV del 18 % a los residentes del Perú y a los visitantes extranjeros cuya permanencia supere los 60 días. Este impuesto no está incluido en la tarifa publicada y se abonará directamente en el hotel. Los porcentajes impositivos están sujetos a cambios según la legislación vigente." },
@@ -24,10 +26,11 @@ const policyContent = {
 
 export default function PolicyTabs({ language }: { language: Language }) {
   const [active, setActive] = useState(0);
-  const policies = [...policyContent[language].slice(1), policyContent[language][0]];
+  const content = localizeCopy(language, policyContent[language === "es" ? "es" : "en"]);
+  const policies = [...content.slice(1), content[0]];
   const policy = policies[active];
-  return <section className="policy-tabs" aria-label={language === "es" ? "Políticas del hotel" : "Hotel policies"}>
-    <div className="policy-tabs-list" role="tablist" aria-label={language === "es" ? "Categorías de políticas" : "Policy categories"}>
+  return <section className="policy-tabs" aria-label={language === "es" ? "Políticas del hotel" : translate(language, "Hotel policies")}>
+    <div className="policy-tabs-list" role="tablist" aria-label={language === "es" ? "Categorías de políticas" : translate(language, "Policy categories")}>
       {policies.map((item, index) => <button key={item.title} id={`policy-tab-${index}`} type="button" role="tab" aria-controls={`policy-panel-${index}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1} className={active === index ? "policy-tab is-active" : "policy-tab"} onClick={() => setActive(index)}>
         <span className="policy-tab-icon" aria-hidden="true">{item.icon}</span><span>{item.title}</span>
       </button>)}

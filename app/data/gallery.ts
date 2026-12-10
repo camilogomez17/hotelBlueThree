@@ -1,3 +1,5 @@
+import type { Locale } from "./locales";
+import { translate } from "./full-translations";
 export type GalleryCategory = "hotel" | "rooms" | "dining" | "amenities" | "events" | "decorated";
 
 export type GalleryPhoto = {
@@ -8,7 +10,7 @@ export type GalleryPhoto = {
   additionalCategory?: GalleryCategory;
 };
 
-type Locale = "es" | "en";
+
 type CaptionedPhoto = [file: string, category: GalleryCategory, es: string, en: string, additionalCategory?: GalleryCategory];
 
 const hotelPhotos: CaptionedPhoto[] = [
@@ -92,10 +94,10 @@ export function getGallery(locale: Locale, rooms: { src: string; name: string }[
     category,
     additionalCategory,
     decorated: category === "decorated",
-    name: locale === "es" ? es : en,
+    name: locale === "es" ? es : translate(locale, en),
   }));
   const roomPhotos = rooms
     .filter(({ src }) => !roomCollageFiles.has(src.slice(src.lastIndexOf("/") + 1)))
-    .map(({ src, name }): GalleryPhoto => ({ src, name, category: "rooms" }));
+    .map(({ src, name }): GalleryPhoto => ({ src, name: translate(locale, name), category: "rooms" }));
   return [...photos, ...roomPhotos];
 }

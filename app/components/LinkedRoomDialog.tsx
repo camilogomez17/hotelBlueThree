@@ -2,10 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { rooms } from "../data/hotel";
-import type { Language } from "../data/site-routes";
+import type { Locale } from "../data/locales";
 import RoomDetailsDialog from "./RoomDetailsDialog";
 
-export default function LinkedRoomDialog({ language }: { language: Language }) {
+export default function LinkedRoomDialog({ language }: { language: Locale }) {
   const roomId = useSearchParams().get("room");
   const room = rooms.find(room => room.id === roomId);
 

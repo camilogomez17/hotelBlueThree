@@ -1,3 +1,5 @@
+import type { Locale } from "../data/locales";
+import { translate, localizeCopy } from "../data/full-translations";
 import GoogleMapsReviews from "./GoogleMapsReviews";
 import HotelNameText from "./HotelNameText";
 import Image from "next/image";
@@ -62,8 +64,8 @@ function ExternalLink({ href, children, className, label }: { href: string; chil
   );
 }
 
-export default function ContactOverview({ language }: { language: "es" | "en" }) {
-  const t = copy[language];
+export default function ContactOverview({ language }: { language: Locale }) {
+  const t = localizeCopy(language, copy[language === "es" ? "es" : "en"]);
   const mapEmbed = `https://www.google.com/maps?q=Hotel+BlueThree+Chancay&ll=-11.5453985,-77.2588947&z=17&hl=${language}&output=embed`;
 
   return (
@@ -122,11 +124,11 @@ export default function ContactOverview({ language }: { language: "es" | "en" })
             <GoogleMapsReviews language={language} mobile />
             <div className="utility-mobile-reviews">
               <strong>Tripadvisor</strong>
-              <div className="tripadvisor-score" aria-label={language === "es" ? "Calificación indicada: 4.9 de 5" : "Displayed rating: 4.9 out of 5"}>
+              <div className="tripadvisor-score" aria-label={language === "es" ? "Calificación indicada: 4.9 de 5" : translate(language, "Displayed rating: 4.9 out of 5")}>
                 <span className="tripadvisor-circles" aria-hidden="true"><i/><i/><i/><i/><i/></span>
                 <strong>4.9</strong>
               </div>
-              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{language === "es" ? "Leer opiniones" : "Read reviews"} ↗</a>
+              <a href={tripAdvisor} target="_blank" rel="noopener noreferrer">{language === "es" ? "Leer opiniones" : translate(language, "Read reviews")} ↗</a>
             </div>
           </div>
         </section>

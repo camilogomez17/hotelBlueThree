@@ -20,13 +20,16 @@ export const siteRoutes = {
 export type SiteRoute = (typeof siteRoutes)[keyof typeof siteRoutes];
 
 export function findSiteRoute(pathname: string) {
-  return Object.values(siteRoutes).find(route => route.es === pathname || route.en === pathname);
+  const path = pathname.replace(/^\/(?:pt-br|fr)(?=\/|$)/, "/en").replace(/\/$/, "") || "/";
+  return Object.values(siteRoutes).find(route => route.es === path || route.en === path);
 }
 
 export function languageAlternates(route: SiteRoute) {
   return {
     "es-PE": siteUrl + route.es,
     en: siteUrl + route.en,
+    "pt-BR": siteUrl + "/pt-br" + route.en.slice(3),
+    fr: siteUrl + "/fr" + route.en.slice(3),
     "x-default": siteUrl + route.es,
   };
 }

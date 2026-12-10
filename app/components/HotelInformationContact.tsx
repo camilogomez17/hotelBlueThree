@@ -1,3 +1,5 @@
+import type { Locale } from "../data/locales";
+import { translate } from "../data/full-translations";
 import { whatsapp } from "../data/hotel";
 
 const phoneHref = "tel:+51914046710";
@@ -26,11 +28,11 @@ const socialLinks = [
   },
 ];
 
-export default function HotelInformationContact({ language }: { language: "es" | "en" }) {
+export default function HotelInformationContact({ language }: { language: Locale }) {
   const es = language === "es";
 
   return (
-    <section className="services-page-contact" aria-label={es ? "Contacto del hotel" : "Hotel contact"}>
+    <section className="services-page-contact" aria-label={es ? "Contacto del hotel" : translate(language, "Hotel contact")}>
       <div className="section-wrap hotel-information-contact">
         <div className="hotel-information-contact-channels">
           <a className="hotel-information-phone" href={phoneHref}>+51 914 046 710</a>
@@ -46,10 +48,10 @@ export default function HotelInformationContact({ language }: { language: "es" |
         </div>
         <div className="hotel-information-contact-actions">
           <a className="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">
-            {es ? "Reservas" : "Reservations"}
+            {es ? "Reservas" : translate(language, "Reservations")}
           </a>
           <a className="button button-outline" href={phoneHref}>
-            {es ? "Contactar al hotel" : "Contact the hotel"}
+            {es ? "Contactar al hotel" : translate(language, "Contact the hotel")}
           </a>
         </div>
       </div>

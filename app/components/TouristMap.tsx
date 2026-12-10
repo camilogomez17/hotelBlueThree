@@ -1,5 +1,7 @@
 "use client";
+import type { Locale } from "../data/locales";
 
+import { translate } from "../data/full-translations";
 import HotelNameText from "./HotelNameText";
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
@@ -10,12 +12,12 @@ import "./HotelMap.css";
 
 type MapProps = {
   stops: TouristStop[];
-  en: boolean;
+  language: Locale;
   requested: { number: number } | null;
   onSelect: (number: number) => void;
 };
 
-function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
+function TouristMarkers({ stops, language, requested, onSelect }: MapProps) {
   const markers = useRef(new Map<number, L.Marker>());
   const [zoom, setZoom] = useState(11);
   const map = useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
@@ -39,7 +41,7 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
   return stops.map(stop => {
     // The plaza and museum face each other. Offset their badges at overview zoom.
     const offset = zoom < 16 ? (stop.number === 2 ? 14 : stop.number === 3 ? -14 : 0) : 0;
-    const label = `${stop.number}. ${stop.name}${stop.number === 7 ? (en ? " (approximate area)" : " (zona aproximada)") : ""}`;
+    const label = `${stop.number}. ${stop.name}${stop.number === 7 ? (language !== "es" ? translate(language, " (approximate area)") : " (zona aproximada)") : ""}`;
     const icon = L.divIcon({
       className: "tourist-marker",
       html: `<span class="tourist-number${stop.number === 7 ? " is-approximate" : ""}" style="background-color:${stop.color}">${stop.number}</span>`,
@@ -60,7 +62,7 @@ function TouristMarkers({ stops, en, requested, onSelect }: MapProps) {
               <strong>{stop.number}. <HotelNameText text={stop.name} /></strong>
               <span>{stop.details}</span>
               {stop.mapNote && <span>{stop.mapNote}</span>}
-              {stop.directions && <a href={stop.directions} target="_blank" rel="noopener noreferrer">{en ? "Directions ↗" : "Cómo llegar ↗"}</a>}
+              {stop.directions && <a href={stop.directions} target="_blank" rel="noopener noreferrer">{language !== "es" ? translate(language, "Directions ↗") : "Cómo llegar ↗"}</a>}
             </div>
           </div>
         </Popup>
@@ -75,7 +77,7 @@ export default function TouristMap(props: MapProps) {
       bounds={L.latLngBounds(props.stops.map(stop => stop.position))}
       boundsOptions={{ padding: [36, 36] }} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
-      <ZoomControl position="bottomright" zoomInTitle={props.en ? "Zoom in" : "Acercar"} zoomOutTitle={props.en ? "Zoom out" : "Alejar"} />
+      <ZoomControl position="bottomright" zoomInTitle={props.language !== "es" ? translate(props.language, "Zoom in") : "Acercar"} zoomOutTitle={props.language !== "es" ? translate(props.language, "Zoom out") : "Alejar"} />
       <TouristMarkers {...props} />
     </MapContainer>
   );

@@ -1,3 +1,5 @@
+import { translate } from "./full-translations";
+import type { Locale } from "./locales";
 import type { LatLngTuple } from "leaflet";
 import { airportDistance, drivingRoutes, formatDrivingDistance } from "./location";
 import { hotelDisplayName } from "./site-routes";
@@ -94,13 +96,13 @@ const airportPosition: LatLngTuple = [-12.03136, -77.11443];
 
 const colors = ["#253a92", "#ac460b", "#6724a0", "#886000", "#426a20", "#006796", "#9a317d", "#b32530"];
 
-export function getTouristStops(language: "es" | "en") {
-  const en = language === "en";
+export function getTouristStops(language: Locale) {
+  const en = language !== "es";
   const hotel = {
     number: 1,
     name: hotelDisplayName,
-    description: en ? "Your starting point in Residencial Buena Vista, near Las Tres Pirámides." : "Punto de partida en la residencial Buena Vista, cerca de Las Tres Pirámides.",
-    details: en ? "Reference room rate · S/ 100–180" : "Tarifa referencial por habitación · S/ 100–180",
+    description: en ? translate(language, "Your starting point in Residencial Buena Vista, near Las Tres Pirámides.") : "Punto de partida en la residencial Buena Vista, cerca de Las Tres Pirámides.",
+    details: en ? translate(language, "Reference room rate · S/ 100–180") : "Tarifa referencial por habitación · S/ 100–180",
     position: hotelPosition,
     color: colors[0],
     mapNote: null,
@@ -109,12 +111,12 @@ export function getTouristStops(language: "es" | "en") {
 
   const airport = {
     number: attractions.length + 2,
-    name: en ? "Jorge Chávez International Airport (LIM)" : "Aeropuerto Internacional Jorge Chávez (LIM)",
-    description: en ? "Access the passenger terminal in Callao via Avenida Morales Duárez." : "Acceso al terminal de pasajeros en el Callao por la avenida Morales Duárez.",
-    details: en ? `About ${formatDrivingDistance(airportDistance, language)} by road` : `Aproximadamente ${formatDrivingDistance(airportDistance, language)} por carretera`,
+    name: en ? translate(language, "Jorge Chávez International Airport (LIM)") : "Aeropuerto Internacional Jorge Chávez (LIM)",
+    description: en ? translate(language, "Access the passenger terminal in Callao via Avenida Morales Duárez.") : "Acceso al terminal de pasajeros en el Callao por la avenida Morales Duárez.",
+    details: en ? `${translate(language, "About")} ${formatDrivingDistance(airportDistance, language)} ${translate(language, "by road")}` : `Aproximadamente ${formatDrivingDistance(airportDistance, language)} por carretera`,
     position: airportPosition,
     color: "#245653",
-    mapNote: en ? "Marker shows the E1 passenger parking area." : "El marcador indica el estacionamiento E1 del terminal.",
+    mapNote: en ? translate(language, "Marker shows the E1 passenger parking area.") : "El marcador indica el estacionamiento E1 del terminal.",
     directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${airportPosition.join(",")}&travelmode=driving`,
   };
 
@@ -122,21 +124,21 @@ export function getTouristStops(language: "es" | "en") {
     const position = attractionLocations[index];
     const approximate = esName === "Loma de Margareth";
     const lachay = esName === "Reserva Nacional de Lachay";
-    const price = en ? enPrice : esPrice;
+    const price = en ? translate(language, enPrice) : esPrice;
     const details = route
-      ? `${formatDrivingDistance(route.distance, language)} · ${route.minutes} ${en ? "min drive" : "min en auto"} · ${price}`
-      : (en ? `Catalog estimate · 23 km · 49 min drive · ${price}` : `Estimación del catálogo · 23 km · 49 min en auto · ${price}`);
+      ? `${formatDrivingDistance(route.distance, language)} · ${route.minutes} ${en ? translate(language, "min drive") : "min en auto"} · ${price}`
+      : (en ? `${translate(language, "Catalog estimate")} · 23 km · 49 ${translate(language, "min drive")} · ${price}` : `Estimación del catálogo · 23 km · 49 min en auto · ${price}`);
     return {
       number: index + 2,
-      name: en ? enName : esName,
-      description: en ? enDescription : esDescription,
+      name: en ? translate(language, enName) : esName,
+      description: en ? translate(language, enDescription) : esDescription,
       details,
       position,
       color: colors[index + 1],
       mapNote: approximate
-        ? (en ? "Approximate area. Confirm trail access locally." : "Zona aproximada. Confirme el acceso al sendero en la zona.")
+        ? (en ? translate(language, "Approximate area. Confirm trail access locally.") : "Zona aproximada. Confirme el acceso al sendero en la zona.")
         : lachay
-          ? (en ? "Marker shows the Panamericana Norte turnoff." : "El marcador indica el desvío de la Panamericana Norte.")
+          ? (en ? translate(language, "Marker shows the Panamericana Norte turnoff.") : "El marcador indica el desvío de la Panamericana Norte.")
           : null,
       directions: `https://www.google.com/maps/dir/?api=1&origin=${hotelPosition.join(",")}&destination=${position.join(",")}&travelmode=driving`,
     };

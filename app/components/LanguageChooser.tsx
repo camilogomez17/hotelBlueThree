@@ -1,30 +1,32 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { findSiteRoute, siteRoutes, type Language } from "../data/site-routes";
+import { findSiteRoute, siteRoutes } from "../data/site-routes";
 
-const labels = { es: "Español", en: "English" } as const;
+import { localeTags, locales, pathForLocale, type Locale } from "../data/locales";
 
-export function LanguageChooser({ language }: { language: Language }) {
+const labels = { es: "Español", en: "English", "pt-br": "Português (Brasil)", fr: "Français" } as const;
+const prompt = { es: "Idioma", en: "Language", "pt-br": "Idioma", fr: "Langue" };
+
+export function LanguageChooser({ language }: { language: Locale }) {
   const route = findSiteRoute(usePathname()) ?? siteRoutes.home;
   return (
     <label className="language-chooser" data-language-chooser>
-      <span className="sr-only">Idioma / Language</span>
+      <span className="sr-only">{prompt[language]}</span>
       <span aria-hidden="true" className="language-chooser-icon">◎</span>
-      <select aria-label="Idioma / Language" value={language} onChange={event => {
-        const target = event.target.value as Language;
-        window.location.assign(route[target] + window.location.search + window.location.hash);
+      <select aria-label={prompt[language]} value={language} onChange={event => {
+        const target = event.target.value as Locale;
+        window.location.assign(pathForLocale(route, target) + window.location.search + window.location.hash);
       }}>
-        <option value="es" lang="es">Español</option>
-        <option value="en" lang="en">English</option>
+        {locales.map(code => <option key={code} value={code} lang={localeTags[code]}>{labels[code]}</option>)}
       </select>
     </label>
   );
 }
 
-export function AlternateLanguageLink({ language }: { language: Language }) {
+export function AlternateLanguageLink({ language }: { language: Locale }) {
   const route = findSiteRoute(usePathname());
-  const alternate = language === "en" ? "es" : "en";
+  const alternate = language === "es" ? "en" : "es";
   if (!route) return null;
   return <a href={route[alternate]} hrefLang={alternate === "es" ? "es-PE" : "en"} lang={alternate}>{labels[alternate]}</a>;
 }
