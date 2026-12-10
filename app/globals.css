@@ -560,6 +560,20 @@ a{color:inherit;text-decoration:none}
 .hotel-date-loading{font-size:13px;color:var(--muted)}
 .hotel-bed-choice select{width:195px;height:45px;border:1px solid var(--blue);border-radius:5px;background:#fff;color:var(--blue);font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}
 .hotel-search-form .hotel-search-submit{height:45px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+@media (width > 1200px) {
+  .hotel-search-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .hotel-search-identity {
+    min-width: 0;
+  }
+
+  .hotel-search-name > span {
+    white-space: normal;
+  }
+}
 @media(max-width:1200px){.hotel-search-form{justify-content:center;flex-wrap:wrap}}
 @media(max-width:760px){.hotel-search-widget{padding:20px}.hotel-search-form{width:100%;gap:14px}.hotel-date-display{justify-content:center;width:100%}.hotel-bed-choice{flex:1 1 180px}.hotel-bed-choice select{width:100%}.hotel-search-form .hotel-search-submit{flex:1 1 180px}}
 
