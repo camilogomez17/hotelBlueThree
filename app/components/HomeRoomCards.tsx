@@ -42,12 +42,12 @@ export default function HomeRoomCards({ language = "es" }: { language?: Locale }
                 width={1200}
                 height={800}
                 src={room.gallery?.[0]?.src ?? room.src}
-                alt={translate(language, room.gallery?.[0]?.[language === "es" ? "es" : "en"]) ?? name}
+                alt={translate(language, room.gallery?.[0]?.[language === "es" ? "es" : "en"] ?? name)}
                 sizes="(max-width: 767px) 88vw, (max-width: 1100px) 42vw, (max-width: 1200px) 33vw, 25vw"
                 loading="lazy"
               />
               <div className="room-card-content">
-                <p className="text-sm text-[#52616f]">{room.quantity} {en ? (room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
+                <p className="text-sm text-[#52616f]">{room.quantity} {en ? translate(language, room.quantity === 1 ? "unit" : "units") : (room.quantity === 1 ? "unidad" : "unidades")}</p>
                 <button type="button" className="room-details-link" aria-haspopup="dialog" onClick={() => setSelected(room)}>
                   {en ? translate(language, "View room details") : "Ver detalles de la habitación"}
                 </button>

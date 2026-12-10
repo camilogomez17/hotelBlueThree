@@ -1,4 +1,5 @@
 "use client";
+import { localizedPath } from "../data/locales";
 
 import type { Locale } from "../data/locales";
 import { translate } from "../data/full-translations";
@@ -66,7 +67,7 @@ export default function TouristGuide({ language, variant = "location" }: {
         </ol>}
       </div>
       {home ? <div style={{ textAlign: "center", marginTop: 24 }}>
-        <a className="button button-dark" href={en ? "/en/location#tourist-attractions" : "/ubicacion#tourist-attractions"}>
+        <a className="button button-dark" href={en ? localizedPath("location", language) + "#tourist-attractions" : "/ubicacion#tourist-attractions"}>
           {en ? translate(language, "Find Attractions in Chancay") : "Descubre los atractivos de Chancay"}
         </a>
       </div> : <p className="tourist-guide-note">{en

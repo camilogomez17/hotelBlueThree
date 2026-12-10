@@ -74,7 +74,7 @@ export function SiteHeader({ language = "en" }: { language?: Locale }) {
         <div className="hotel-search-inner">
           <div className="hotel-search-identity">
             <HotelHeading className="hotel-search-name"><HotelNameText /></HotelHeading>
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address} <span aria-hidden="true">↗</span></a>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{translate(language, address)} <span aria-hidden="true">↗</span></a>
           </div>
           <form className="hotel-search-form" onSubmit={event=>{
             event.preventDefault();

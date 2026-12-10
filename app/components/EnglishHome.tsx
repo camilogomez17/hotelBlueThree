@@ -101,7 +101,7 @@ export default function Home({ language = "en" }: { language?: Locale }) {
               const index = (active + offset + photos.length) % photos.length;
               const photo = photos[index];
               return <button key={offset} type="button" className={offset === 0 ? "filmstrip-slide is-current" : "filmstrip-slide"} onClick={() => offset < 0 ? previous() : offset > 0 ? next() : setShowAll(!showAll)} aria-label={offset === 0 ? translate(language, "View all photos") : `${translate(language, "View photo")}: ${translate(language, photo.title)}`}>
-                <Image width={1200} height={800} src={photo.src} alt={photo.alt} sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" fetchPriority={active === 0 && offset === 0 ? "high" : undefined} loading={offset === 0 ? "eager" : "lazy"} />
+                <Image width={1200} height={800} src={photo.src} alt={translate(language, photo.alt)} sizes="(max-width: 480px) 86vw, (max-width: 800px) 78vw, (max-width: 1097px) 70vw, 768px" fetchPriority={active === 0 && offset === 0 ? "high" : undefined} loading={offset === 0 ? "eager" : "lazy"} />
               </button>;
             })}
           </div>
