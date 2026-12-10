@@ -5,8 +5,8 @@ import { findSiteRoute, siteRoutes } from "../data/site-routes";
 
 import { localeTags, locales, pathForLocale, type Locale } from "../data/locales";
 
-const labels = { es: "Español", en: "English", "pt-br": "Português (Brasil)", fr: "Français" } as const;
-const prompt = { es: "Idioma", en: "Language", "pt-br": "Idioma", fr: "Langue" };
+const labels = { es: "Español", en: "English", "pt-br": "Português (Brasil)", fr: "Français", "zh-cn": "简体中文" } as const;
+const prompt = { es: "Idioma", en: "Language", "pt-br": "Idioma", fr: "Langue", "zh-cn": "语言" };
 
 export function LanguageChooser({ language }: { language: Locale }) {
   const route = findSiteRoute(usePathname()) ?? siteRoutes.home;

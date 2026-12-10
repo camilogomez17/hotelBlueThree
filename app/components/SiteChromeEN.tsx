@@ -41,7 +41,9 @@ export function SiteHeader({ language = "en" }: { language?: Locale }) {
   return ()=>window.clearTimeout(timer);
  },[]);
  const validDates=Boolean(today && checkIn && checkOut && checkIn>=today && checkOut>checkIn);
- const message=`Hello, I would like to inquire about rates and availability.\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nRooms: ${rooms}`;
+ const message = language === "zh-cn"
+   ? `您好，我想咨询房价和空房情况。\n入住：${checkIn}\n退房：${checkOut}\n客房数量：${rooms}`
+   : `Hello, I would like to inquire about rates and availability.\nCheck-in: ${checkIn}\nCheck-out: ${checkOut}\nRooms: ${rooms}`;
  return <>
       <header className="site-header">
         <div className="hotel-top-navigation"><button className="menu-toggle" type="button" aria-label={menuOpen ? translate(language, "Close menu") : translate(language, "Open menu")} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
