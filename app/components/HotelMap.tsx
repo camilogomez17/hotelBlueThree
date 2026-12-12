@@ -54,7 +54,7 @@ function Fullscreen({ language }: { language: Locale }) {
 export default function HotelMap({ language = "es" }: { language?: Locale }) {
   const en = language !== "es";
   return (
-    <MapContainer className="bluethree-leaflet" center={position} zoom={16} zoomControl={false} scrollWheelZoom={false}>
+    <MapContainer className="bluethree-leaflet" center={position} zoom={16.585} zoomSnap={0.001} zoomControl={false} scrollWheelZoom={false}>
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
       <ZoomControl position="bottomright" zoomInTitle={en ? translate(language, "Zoom in") : "Acercar"} zoomOutTitle={en ? translate(language, "Zoom out") : "Alejar"} />
       <Fullscreen language={language} />
